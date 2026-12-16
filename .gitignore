@@ -25,3 +25,8 @@ meta.php
 *.prfpset
 *.aep
 suflo-pro-icerik/
+
+# Ücretsiz VFX kaynakları (Make Big Films, izinle; ~7 GB ProRes) ve paketleyici çıktısı repoya girmez.
+# tools/vfx-paketle.js varsayılan olarak dist/vfx-cdn/v1'e yazar (dist/ zaten yok sayılıyor).
+vfx-kaynak/
+vfx-cdn/

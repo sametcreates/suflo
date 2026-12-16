@@ -146,6 +146,9 @@ function Test-Archive([string]$path, [string]$kind) {
             # Senkron dogrulama: ses zarfi / konusma baslangiclari ve kelime-kart hizalama motoru (saf moduller)
             '(^|/)js/ses-zarf\.js$',
             '(^|/)js/senkron\.js$',
+            # Ucretsiz VFX kutuphanesi (Make Big Films efektleri, izinle): saf cekirdek + panel; efekt dosyalari CDN'de, pakette yok
+            '(^|/)js/vfx-cekirdek\.js$',
+            '(^|/)js/vfx\.js$',
             # Senkron dogrulama arayuzu: rapor satiri, ses dalgasi seridi, sinir tasima (Caption Editor)
             '(^|/)js/senkron-ui\.js$',
             # 3.4 Yumusatma motoru (Rebound MIT uyarlamasi) ve anahtar kare kayitlari: Egri, Gecis, Zoom, Hareket bunlara dayanir

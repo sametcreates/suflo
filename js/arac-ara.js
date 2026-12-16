@@ -171,6 +171,7 @@
     "tab:sfx": "ses efekti sound effect",
     "tab:emoji-assets": "emoji png gif",
     "tab:motionbg": "background arka plan overlay",
+    "tab:vfx": "vfx efekt patlama duman kivilcim ates namlu toz explosion smoke sparks fire muzzle flash dust ucretsiz free",
     "tab:settings": "ayar settings lisans license dil language motor engine"
   };
 

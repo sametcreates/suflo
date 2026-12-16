@@ -150,6 +150,7 @@ Taslak transkript biter bitmez diske yazılır — panel kapanırsa kurtarılır
 | — | **Sahne algılama** ve **vuruşlarda bölme**; kesimleri uygulamadan **▶ Dinle** |
 | YouTube video bilgisi (başlık, kanal, süre, kaliteler) | **YouTube indirici:** MP3 · 720p · 1080p · 4K, Premiere'e uygun MP4 ve projeye otomatik |
 | Emoji Assets (yerel arşiv veya Suflo Cloud, favori/son, timeline'a ekleme) | Panelden uygulanan 12 yerleşik Motion + 278 efekt preseti + Pro İçerik Bulutu: 267 MOGRT, 1.076 SFX ve 30 Motion BG |
+| **VFX (ücretsiz):** Make Big Films efektleri (izinle) — patlama, duman, kıvılcım, ateş, namlu ateşi; tek tıkla playhead'e, Screen karışımıyla | — |
 | — | Smart SFX 2.0: yoğunluk, güven puanı, alternatifler, toplu ekleme ve dalga önizlemesi |
 | — | Kütüphane sağlık kontrolü ve destek raporu |
 
@@ -180,6 +181,18 @@ node tools\build-emoji-cdn.js --source "D:\lisansli-emojiler" --out "D:\suflo-em
 Oluşan klasörün içindeki `assets/`, `thumbs/`, `catalog.json` ve `.htaccess` dosyalarını Hostinger'da aynı klasöre yükle. Sonra panelde **Ayarlar → İçerik kütüphaneleri → Emoji CDN** alanına `https://alan-adin/emoji/v1/catalog.json` adresini yapıştır. Panel yalnızca küçük önizlemeleri gösterir; kullanıcı karta bastığında asıl dosyayı indirir, SHA-256 ile doğrular, önbelleğe alır ve Premiere playhead'ine ekler.
 
 `--rights-confirmed`, dağıtım hakkını bilinçli olarak onaylayan güvenlik kapısıdır. Kaynağı veya lisansı belirsiz iOS/Apple görselleri bu pakete konmamalıdır.
+
+### VFX (ücretsiz)
+
+Kütüphane › **VFX**: Make Big Films'in ücretsiz efektleri (patlama, toz, duman, kıvılcım, ateş, namlu ateşi), sitenin sahibinin izniyle Suflo'daki herkese ücretsiz. Kart üzerine gelince kısa önizleme oynar; **Timeline'a ekle** efekti bir kez Suflo veri klasörüne (`Kesit/vfx/`) indirir, boyut ve SHA-256 ile doğrular, playhead'de boş bir üst video katmanına koyar ve karışım modunu Screen (Ekran) yapmayı dener. Efektler 1080p'ye küçültülmüş, siyah zeminli H.264'tür; Screen siyahı görünmez yapar (Premiere kabul etmezse: Effect Controls › Opacity › Blend Mode › Screen). 4K ve saydam özgün sürümler [makebigfilms.com](https://www.makebigfilms.com)'da. Dosyalar Suflo dışında dağıtılamaz.
+
+Paketi hazırlamak (kaynak ZIP/MOV'lar depoya girmez; `vfx-kaynak/` yok sayılır):
+
+```powershell
+node tools\vfx-paketle.js D:\vfx-kaynak
+```
+
+`dist/vfx-cdn/v1/` altına `catalog.json`, `media/*.mp4`, `previews/*.webp|webm`, `.htaccess` ve adım adım `YUKLEME.txt` yazılır; içerik hPanel'de `assets.suflo.app` sitesinin `vfx/v1/` klasörüne yüklenir. Yeniden çalıştırınca değişmeyen kaynaklar atlanır (`--yeniden` hepsini baştan üretir).
 
 ## Kurulum
 

@@ -2204,6 +2204,7 @@ window.KApp = (function () {
     guvenli("SFX", function () { if (window.KSfx) KSfx.init(); });
     guvenli("Motion BG", function () { if (window.KMotionBG) KMotionBG.init(); });
     guvenli("Emoji Assets", function () { if (window.KEmojiAssets) KEmojiAssets.init(); });
+    guvenli("VFX", function () { if (window.KVfx) KVfx.init(); });
     guvenli("Kütüphane kontrolü", function () { if (window.KLibraryHealth) KLibraryHealth.init(); });
     guvenli("Pro içerik", function () { if (window.ProSync) ProSync.init(); });
     // İlk açılış rehberi: yalnız Node gerçeklerini okur, kullanıcı tıklamadan

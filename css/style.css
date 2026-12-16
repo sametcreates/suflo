@@ -2612,6 +2612,37 @@ canvas#mo-canvas {
 .mbg-card:hover .mbg-add { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .mbg-card.busy .mbg-add { opacity: 1; }
 
+/* ---- VFX (ucretsiz; js/vfx.js) — CEF 74: flex gap ve aspect-ratio yok (bosluk margin ile, 16:9 padding ile) ---- */
+.vfx-cipler { display: flex; flex-wrap: wrap; margin: 0 0 6px -2px; }
+.vfx-cip {
+  margin: 0 0 4px 2px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg2); color: var(--dim); font: inherit; font-size: 10.5px; cursor: pointer; white-space: nowrap;
+}
+.vfx-cip + .vfx-cip { margin-left: 4px; }
+.vfx-cip.on { border-color: var(--accent); color: var(--text); background: rgba(114,124,255,.14); }
+.vfx-atif { margin: 0 0 8px; color: var(--dim); font-size: 10.5px; line-height: 1.45; overflow-wrap: break-word; word-wrap: break-word; }
+.vfx-atif-metin { margin-right: 6px; }
+.vfx-kaynak { font-size: 10.5px; text-align: left; white-space: normal; }
+.vfx-is { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 8px; padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg2); }
+.vfx-is-metin { flex: 1 1 auto; min-width: 0; margin-right: 8px; font-size: 11px; }
+.vfx-iptal { flex: 0 0 auto; }
+.vfx-cubuk { display: block; flex: 1 1 100%; height: 3px; margin-top: 6px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.vfx-cubuk i { display: block; width: 0; height: 100%; background: var(--accent); transition: width .2s linear; }
+.vfx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); grid-gap: 8px; }
+.vfx-kart { position: relative; min-width: 0; background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.vfx-kart:hover { border-color: rgba(139,124,246,.5); }
+.vfx-kart.busy { opacity: .78; }
+.vfx-resim { position: relative; display: block; height: 0; padding-top: 56.25%; background: #000; overflow: hidden; }
+.vfx-resim img, .vfx-resim .vfx-video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.vfx-rozet { position: absolute; z-index: 2; left: 5px; top: 5px; padding: 2px 6px; border-radius: 999px; background: rgba(14,90,52,.88); color: #c9ffe0; font-size: 7.5px; font-weight: 800; letter-spacing: .08em; }
+.vfx-govde { display: block; padding: 6px 8px 8px; }
+.vfx-ad { display: block; font-size: 11px; font-weight: 620; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vfx-alt { display: block; margin: 1px 0 6px; color: var(--dim); font-size: 9.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vfx-ekle { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vfx-durum { margin-top: 6px; }
+/* sınıfların display'i hidden özniteliğini ezmesin (empty-state / ky-adet / btn display taşır) */
+#vfx-sayac[hidden], .vfx-cipler[hidden], .vfx-is[hidden], .vfx-durum[hidden], #vfx-yeniden[hidden], #vfx-iptal[hidden] { display: none !important; }
+
 .mogrt-meta { display: block; padding: 7px 9px 8px; }
 .mogrt-meta b { display: block; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mogrt-meta i { font-style: normal; font-size: 9.5px; color: var(--faint); }

@@ -161,6 +161,11 @@
       <span class="ky-kilit" data-kilit>PRO</span>
       <span class="ky-adet" id="motionbg-sayac">30</span>
     </button>
+    <button class="ky-oge" data-tab="vfx">
+      <span class="ky-ikon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v3.2M10 14.3v3.2M2.5 10h3.2M14.3 10h3.2M4.7 4.7l2.2 2.2M13.1 13.1l2.2 2.2M15.3 4.7l-2.2 2.2M6.9 13.1l-2.2 2.2"/><circle cx="10" cy="10" r="2.2"/></svg></span>
+      <span class="ky-metin"><b>VFX <em class="ky-yeni">YENİ</em></b><i>patlama · duman · kıvılcım · ücretsiz</i></span>
+      <span class="ky-adet" id="vfx-sayac" hidden>0</span>
+    </button>
 
     <div class="ky-alt">
       <button class="ky-oge" data-tab="settings">
@@ -2376,6 +2381,33 @@
     </div>
   </section>
 
+  <!-- ================= VFX (ücretsiz: Make Big Films efektleri, izinle; js/vfx.js + js/vfx-cekirdek.js) ================= -->
+  <section id="tab-vfx" class="tabpane">
+    <div class="sfx-head">
+      <div class="search-wrap">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10.5 10.5 L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="vfx-ara" type="text" placeholder="Efekt ara…  (patlama · duman · kıvılcım)" aria-label="Efekt ara">
+      </div>
+      <button id="vfx-yenile" class="btn tiny" type="button" title="VFX listesini yenile" aria-label="VFX listesini yenile">⟳</button>
+    </div>
+    <div id="vfx-kategoriler" class="vfx-cipler" role="group" aria-label="VFX kategorileri" hidden></div>
+    <div class="vfx-atif">
+      <span class="vfx-atif-metin">Efektler: Make Big Films · izinle</span>
+      <button id="vfx-kaynak" class="link-btn vfx-kaynak" type="button" title="makebigfilms.com tarayıcıda açılır">4K ve saydam sürümler: makebigfilms.com</button>
+    </div>
+    <div id="vfx-is" class="vfx-is" role="status" hidden>
+      <span id="vfx-is-metin" class="vfx-is-metin">İndiriliyor…</span>
+      <button id="vfx-iptal" class="btn tiny vfx-iptal" type="button">İptal</button>
+      <span class="vfx-cubuk"><i id="vfx-is-cubuk"></i></span>
+    </div>
+    <div id="vfx-durum" class="empty-state vfx-durum" hidden>
+      <b id="vfx-durum-baslik"></b>
+      <p id="vfx-durum-metin"></p>
+      <button id="vfx-yeniden" class="btn primary" type="button" hidden>Yeniden dene</button>
+    </div>
+    <div id="vfx-grid" class="vfx-grid"></div>
+  </section>
+
   <!-- ================= EMOJI ASSETS (ücretsiz — asla paywall'a girmez) ================= -->
   <section id="tab-emoji-assets" class="tabpane">
     <div id="emoji-assets-main">
@@ -3120,6 +3152,8 @@
   <script src="js/sfx.js"></script>
   <script src="js/motionbg.js"></script>
   <script src="js/emoji-assets.js"></script>
+  <script src="js/vfx-cekirdek.js"></script>
+  <script src="js/vfx.js"></script>
   <script src="js/library-health.js"></script>
   <script src="js/onboarding-steps.js"></script>
   <script src="js/onboarding.js"></script>

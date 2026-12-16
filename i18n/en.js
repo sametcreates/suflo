@@ -4539,6 +4539,44 @@
     "Suflo altyazilari kaldirilamadi: {}": "Suflo captions couldn't be removed: {}"
   });
 
+  /* ================= Free VFX library (Make Big Films effects, with permission; index.html #tab-vfx, js/vfx.js) ================= */
+  add({
+    "patlama · duman · kıvılcım · ücretsiz": "explosions · smoke · sparks · free",
+    "Efekt ara… (patlama · duman · kıvılcım)": "Search effects… (explosion · smoke · sparks)",
+    "Efekt ara": "Search effects",
+    "VFX listesini yenile": "Refresh the VFX list",
+    "VFX kategorileri": "VFX categories",
+    "Efektler: Make Big Films · izinle": "Effects: Make Big Films · used with permission",
+    "makebigfilms.com tarayıcıda açılır": "Opens makebigfilms.com in your browser",
+    "4K ve saydam sürümler: makebigfilms.com": "4K and transparent versions: makebigfilms.com",
+    "ÜCRETSİZ": "FREE",
+    "Timeline'a ekle": "Add to timeline",
+    "Timeline'a ekleniyor…": "Adding to the timeline…",
+    "İndiriliyor… %{}": "Downloading… {}%",
+    "VFX listesi yükleniyor…": "Loading the VFX list…",
+    "VFX listesi alınamadı; internet bağlantını denetle": "Couldn't load the VFX list; check your internet connection",
+    "Bağlantı gelince yeniden dene.": "Try again once you're back online.",
+    "Yakında": "Coming soon",
+    "Ücretsiz VFX efektleri çok yakında burada olacak.": "Free VFX effects will be here very soon.",
+    "Aramayla eşleşen efekt yok.": "No effects match your search.",
+    "Efekt siyah zeminli gelir: görünmüyorsa Effect Controls › Opacity › Blend Mode'u Screen (Ekran) yap.":
+      "Effects come on a black background: if it doesn't show through, set Effect Controls › Opacity › Blend Mode to Screen.",
+    "Önce süren efekt işlemi bitsin.": "Wait for the current effect to finish first.",
+    "İndirme iptal edildi.": "Download cancelled.",
+    "Efekt indirilemedi: {}": "Couldn't download the effect: {}",
+    "Efekt dosyası doğrulanamadı (boyut ya da SHA-256 tutmadı); silindi.": "Couldn't verify the effect file (size or SHA-256 didn't match); it was deleted.",
+    "VFX klasörü hazırlanamadı.": "Couldn't prepare the VFX folder.",
+    "Efekt adresi geçersiz.": "The effect address is invalid.",
+    "Efekt eklenemedi": "Couldn't add the effect",
+    "Tarayıcı açılamadı: makebigfilms.com": "Couldn't open the browser: makebigfilms.com",
+    // categories written by tools/vfx-paketle.js ("Patlama" is already "Blast" elsewhere in the panel)
+    "Toz": "Dust",
+    "Duman": "Smoke",
+    "Kıvılcım": "Sparks",
+    "Ateş": "Fire",
+    "Namlu ateşi": "Muzzle flash"
+  });
+
   /* ================= Captions: three-step flow (batch 4; index.html #cap-adimlar, js/altyazi-akis.js) ================= */
   add({
     "Altyazı adımları": "Caption steps",
@@ -4668,7 +4706,7 @@
 
   var KEEP = ["Suflo", "Suflo Pro", "Suflo Doctor", "SUFLO PRO", "SUFLO CAPTION EDITOR", "PREMIERE CREATOR STUDIO", "PRO", "PREMIERE", "AFTER EFFECTS",
     "Suflo altyazi",   // After Effects: Suflo's layer comment marker (js/ae-plan.js ISARET; never shown in the panel)
-    "PREMIERE READY", "SFX", "Emoji Assets", "PNG · WEBP · GIF", "Motion BG", "ffmpeg", "In → Out", "Creator Punch", "Clean Pill", "Bold Box",
+    "PREMIERE READY", "SFX", "Emoji Assets", "PNG · WEBP · GIF", "Motion BG", "VFX", "ffmpeg", "In → Out", "Creator Punch", "Clean Pill", "Bold Box",
     "SaaS Glass", "Reels", "Pop", "Premium", "Karaoke", "YouTube", "Azərbaycanca", "Azərbaycan", "English", "Deutsch", "Español",
     "Français", "Português", "Italiano", "Anton", "Archivo Black", "Bebas Neue", "Bungee", "Lora", "Montserrat", "Arial", "Impact",
     "Bangers", "Inter", "Poppins", "Nunito", "Libre Caslon Display", "Exo 2", "Chakra Petch",
