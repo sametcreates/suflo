@@ -36,7 +36,7 @@
   var SINIFLAR = ["oku", "yaz", "yikici"];
   // suflo_sekme_ac: index.html'deki sol menü sekmeleri (data-tab). Ayarlar bilerek yok (ayar / lisans / API anahtarı dışarıda)
   var SEKMELER = ["captions", "cut", "beat", "zoom", "gecis", "hiz", "egri", "mcp", "kanca", "podcast", "youtube", "text",
-    "presets", "sfx", "emoji-assets", "motionbg"];
+    "presets", "sfx", "emoji-assets", "motionbg", "vfx"];
   // LLM için sekmelerin İngilizce anlamı (anahtarlar sekme kimliği)
   var SEKME_ANLAMI = { captions: "captions", cut: "Auto Cut and Text-based cut", beat: "beat sync", zoom: "Auto Zoom", gecis: "transitions",
     hiz: "speed ramp", egri: "keyframe curves", mcp: "AI assistant", kanca: "hook title", podcast: "podcast multicam", youtube: "YouTube downloader",

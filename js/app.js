@@ -2354,14 +2354,14 @@ window.KApp = (function () {
    * eylem: "aracAra" sekme yerine Arac ara paletini acar (KApp.aracAra).
    */
   var YENILIKLER = {
-    surum: "3.6",
-    alt: "Yeni altyazı efektleri en üstte",
+    surum: "3.7",
+    alt: "Yazarak kurgu, yeni yapay zekâ modelleri, ücretsiz VFX",
     maddeler: [
+      { ikon: "✦", baslik: "Suflo Asistan", metin: "Ne yapmak istediğini yaz, Suflo kendi araçlarıyla yapsın: altyazı, sessizlik kesimi, marker. 3 ücretsiz deneme (Pro).", sekme: "mcp", hedef: "asistan-gizlilik" },
+      { ikon: "◎", baslik: "Yeni yapay zekâ modelleri", metin: "Groq, Gemini, OpenRouter ya da bilgisayarında internetsiz çalışan Ollama; model eskirse Suflo kendisi yenisine geçer.", sekme: "settings", hedef: "grp-ai" },
+      { ikon: "✹", baslik: "Ücretsiz VFX", metin: "Patlama, duman, kıvılcım ve ateş efektleri tek tıkla timeline'da. Herkese ücretsiz.", sekme: "vfx", hedef: "vfx-grid" },
       { ikon: "✧", baslik: "Yeni efektler", metin: "19 yeni altyazı efekti ve 12 animasyon: Altyazı Efektleri › Yeni'den birini seç, altyazın o efektle yazılsın (Pro).", sekme: "captions", hedef: "cap-yeni-efekt-bant" },
-      { ikon: "A", baslik: "Yeni şablonlar ve başlıklar", metin: "14 altyazı şablonu ve 5 başlık animasyonu listelerin en üstünde, YENİ rozetiyle (Pro).", sekme: "text", hedef: "mogrt-grid" },
-      { ikon: "①", baslik: "Üç adımda altyazı", metin: "Oluştur, stil seç, uygula; gelişmiş ayarlar katlı, akış sade.", sekme: "captions", hedef: "cap-adimlar" },
-      { ikon: "∿", baslik: "Sesle senkron doğrulama", metin: "Kelimeler ve kartlar ses dalgasına oturur; raporla kontrol et, tek tıkla geri al.", sekme: "captions", acilir: "cap-gelismis", hedef: "cap-senkron-sar" },
-      { ikon: "⌫", baslik: "Metin temizliği", metin: "Dolgu seslerini çıkar, küfürleri yalnız çıktıda maskele.", sekme: "settings", hedef: "set-dolgu-sil" }
+      { ikon: "∿", baslik: "Sesle senkron doğrulama", metin: "Kelimeler ve kartlar ses dalgasına oturur; raporla kontrol et, tek tıkla geri al.", sekme: "captions", acilir: "cap-gelismis", hedef: "cap-senkron-sar" }
     ]
   };
 

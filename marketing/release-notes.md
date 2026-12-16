@@ -1,3 +1,15 @@
+## Suflo 3.7.0 — Yazarak kurgu, yeni yapay zekâ modelleri ve ücretsiz VFX
+
+### Yeni
+- **Suflo Asistan (Pro, 3 ücretsiz deneme):** Yapay Zekâ sekmesinde ne yapmak istediğini yaz, Suflo kendi araçlarıyla yapsın: altyazı oluşturma ve kanala ekleme, hazır görünüm seçme, sessizlikleri kopya sekansta kesme, bölüm marker'ları. Kesim gibi geri alınması zor adımlarda her zaman onay sorar. Yalnız metin gider; ses ve görüntü bilgisayarından çıkmaz. Soru sormak ve başarısız denemeler hak düşürmez.
+- **Yapay zekâ sağlayıcısı seçimi:** Ayarlar › Yapay zekâ'da Groq (ücretsiz), Google Gemini (ücretsiz katman), OpenRouter (ücretsiz modeller), OpenAI ya da **Ollama** (bilgisayarında, internetsiz) seçilebilir. Model listesi sağlayıcıdan alınır; bir model kaldırılırsa Suflo kendiliğinden yenisine geçer. Viral anlar, çeviri, bölümler, B-roll önerileri ve kanca başlığı bu ayarı kullanır. Mevcut ayarın değişmez.
+- **VFX (ücretsiz, herkese):** Kütüphanede yeni VFX bölümü: patlama, toz, duman, kıvılcım, ateş ve namlu ateşi efektleri tek tıkla playhead'e yerleşir. Efektler Make Big Films'in izniyle dağıtılır; 4K ve saydam sürümler makebigfilms.com'da.
+
+### Bilmen gerekenler
+- **Asistan ücretsiz yapay zekâ katmanlarının hız sınırına takılabilir.** Sınır dolarsa panel söyler; birkaç dakika sonra dene ya da başka sağlayıcı seç.
+- **VFX efektleri siyah zeminlidir.** Suflo karışım modunu Screen (Ekran) yapmayı dener; efekt görünmezse Effect Controls › Opacity › Blend Mode'dan Screen seç.
+- Fiyatlar ve mevcut özelliklerin ücretsiz / Pro sınırı değişmedi.
+
 ## Suflo 3.6.0 — Yeni altyazı efektleri bir tık uzağında
 
 ### İyileştirildi

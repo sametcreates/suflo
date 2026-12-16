@@ -76,8 +76,8 @@ articles.forEach(function (p) {
 });
 var checkoutBaseline = {
   "index.html": [
-    "https://suflo.lemonsqueezy.com/checkout/buy/e33dda31-8e47-46c3-be1d-e047ab1b2dd1?checkout%5Bcustom%5D%5Bsource%5D=suflo_website&amp;checkout%5Bcustom%5D%5Bfeature%5D=pricing&amp;checkout%5Bcustom%5D%5Bapp_version%5D=3.6.0",
-    "https://suflo.lemonsqueezy.com/checkout/buy/e33dda31-8e47-46c3-be1d-e047ab1b2dd1?checkout%5Bcustom%5D%5Bsource%5D=suflo_website&amp;checkout%5Bcustom%5D%5Bfeature%5D=footer&amp;checkout%5Bcustom%5D%5Bapp_version%5D=3.6.0"
+    "https://suflo.lemonsqueezy.com/checkout/buy/e33dda31-8e47-46c3-be1d-e047ab1b2dd1?checkout%5Bcustom%5D%5Bsource%5D=suflo_website&amp;checkout%5Bcustom%5D%5Bfeature%5D=pricing&amp;checkout%5Bcustom%5D%5Bapp_version%5D=3.7.0",
+    "https://suflo.lemonsqueezy.com/checkout/buy/e33dda31-8e47-46c3-be1d-e047ab1b2dd1?checkout%5Bcustom%5D%5Bsource%5D=suflo_website&amp;checkout%5Bcustom%5D%5Bfeature%5D=footer&amp;checkout%5Bcustom%5D%5Bapp_version%5D=3.7.0"
   ],
   "en/index.html": [
     "https://suflo.lemonsqueezy.com/checkout/buy/e33dda31-8e47-46c3-be1d-e047ab1b2dd1?checkout%5Bcustom%5D%5Bsource%5D=suflo_website_en&amp;checkout%5Bcustom%5D%5Bfeature%5D=pricing_en"
@@ -95,8 +95,8 @@ var pricing = read("index.html").match(/<section id="fiyat"[\s\S]*?<\/section>/)
 // 3.4.0: only app_version and one Pro list row (Eğri) changed from 3.3.0
 // 3.4.1, 3.4.2: only app_version changed from 3.4.0
 // 3.5.0: only app_version and two Pro list content counts changed from 3.4.2 (242 -> 247 benzersiz animasyon, 17 -> 31 MOGRT)
-// 3.5.1, 3.6.0: only app_version changed from 3.5.0
-ok("TR pricing, VAT, no-refund text and social proof pinned (3.6.0)", crypto.createHash("sha256").update(pricing).digest("hex") === "0ec2b1bd83bbc0de6ebcb1f7b476ba049dbd370776bf74fa11ba784f12f836c6");
+// 3.5.1, 3.6.0, 3.7.0: only app_version changed from 3.5.0
+ok("TR pricing, VAT, no-refund text and social proof pinned (3.7.0)", crypto.createHash("sha256").update(pricing).digest("hex") === "3ea8869e736837a27d01bb7df4332fab3a5f4f441a95b633a85c59078fa9802d");
 ok("TR pricing keeps 749 ₺ / 1.249 ₺, + KDV, no-refund, countdown and social proof",
   pricing.includes('<s>1.249 ₺</s><span class="b">749 ₺</span>') && pricing.includes('<span class="kdv">+ KDV</span>') &&
   pricing.includes("Dijital ürün olduğu için iade yapılmaz") && pricing.includes('id="erken-bitis"') && pricing.includes("<b>75+ içerik üreticisi</b>"));
