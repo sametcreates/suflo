@@ -4162,7 +4162,8 @@ function KS_placeMotionBG(encoded) {
     }
     var iz = Number(p.dur) > 0 ? Number(p.dur) : 5;
 
-    var bin = KS_findBin("Suflo Motion BG");
+    // VFX kutuphanesi (js/vfx.js) ayni yolu kullanir; kendi bin'ine (yalniz bu iki ad kabul edilir)
+    var bin = KS_findBin(p.bin === "Suflo VFX" ? "Suflo VFX" : "Suflo Motion BG");
     var item = KS_findItemByPath(app.project.rootItem, f.fsName);
     if (!item) {
       try { app.project.importFiles([f.fsName], true, bin, false); } catch (eI) {}
@@ -4187,6 +4188,69 @@ function KS_placeMotionBG(encoded) {
     try { sure = placed.end.seconds - placed.start.seconds; } catch (eS) {}
     return KS_ok({ track: idx, trackName: "V" + (idx + 1), start: start, dur: sure, sesSilindi: sesSilindi });
   } catch (e) { return KS_err(e); }
+}
+
+/*
+ * VFX kutuphanesi (js/vfx.js): yerlestirilen efekt klibinin karisim modunu Screen (Ekran) yap.
+ * Efektler siyah zeminli gelir; Screen siyahi gorunmez yapar. Opacity bileseninin "Blend Mode"
+ * ozelligine yazilir ve getValue ile geri okunur. HIC atmaz: her durumda { ok:true, set:true|false }.
+ * DOGRULANMADI: Premiere'in Blend Mode acilir listesinde Screen'in sayisal degeri gercek Premiere'de
+ * denenmedi (arayuz sirasinda Normal=0 sayilirsa Screen 9. siradadir). Deger tutmazsa set:false doner ve
+ * panel kullaniciya Effect Controls ipucunu gosterir; klibin opakligina hic dokunulmaz.
+ */
+var KS_VFX_KARISIM_SCREEN = 9;
+
+function KS_vfxYol(s) { return String(s || "").replace(/\\/g, "/").toLowerCase(); }
+
+function KS_setBlendMode(encoded) {
+  var out = { set: false };
+  try {
+    var p = KS_arg(encoded); // { track, start, path, mode: "screen" }
+    if (String(p.mode) !== "screen") { out.neden = "mod"; return KS_ok(out); }
+    var seq = KS_seq();
+    if (!seq || !seq.videoTracks) { out.neden = "sekans"; return KS_ok(out); }
+    var ti = Number(p.track), bas = Number(p.start), hedef = KS_vfxYol(p.path);
+    if (!(ti >= 0) || ti >= seq.videoTracks.numTracks || !(bas >= 0) || !hedef) { out.neden = "arguman"; return KS_ok(out); }
+    var tr = seq.videoTracks[ti], klip = null;
+    var n = tr && tr.clips ? tr.clips.numItems : 0;
+    for (var i = 0; i < n && !klip; i++) {
+      var c = tr.clips[i];
+      try {
+        if (Math.abs(Number(c.start.seconds) - bas) > 0.05) continue;
+        if (!c.projectItem || KS_vfxYol(c.projectItem.getMediaPath()) !== hedef) continue;
+        klip = c;
+      } catch (eC) {}
+    }
+    if (!klip) { out.neden = "klip"; return KS_ok(out); }
+    var ozellik = null;
+    var bilesenler = klip.components, bs = bilesenler ? bilesenler.numItems : 0;
+    for (var b = 0; b < bs && !ozellik; b++) {
+      var bil = bilesenler[b], bm = "", bd = "";
+      try { bm = String(bil.matchName || ""); bd = String(bil.displayName || ""); } catch (eB) {}
+      if (!/opacity/i.test(bm) && !/^(opacity|opaklik|opakl\u0131k|deckkraft|opacit\u00e9|opacidad|opacit\u00e0)$/i.test(bd)) continue;
+      var oz = bil.properties, os = oz ? oz.numItems : 0;
+      for (var k = 0; k < os; k++) {
+        var pr = oz[k], pm = "", pd = "";
+        try { pm = String(pr.matchName || ""); pd = String(pr.displayName || ""); } catch (eP) {}
+        // Yalniz adi karisim modu olan ozellik: yanlislikla Opacity'ye 9 yazilirsa klip %9 opak kalirdi
+        if (/blend/i.test(pm) || /blend|kar\u0131\u015f\u0131m|karisim|fusion|mischmodus|fusi\u00f3n/i.test(pd)) { ozellik = pr; break; }
+      }
+    }
+    if (!ozellik || typeof ozellik.setValue !== "function") { out.neden = "ozellik"; return KS_ok(out); }
+    try { out.onceki = ozellik.getValue(); } catch (eG) {}
+    try { ozellik.setValue(KS_VFX_KARISIM_SCREEN, true); } catch (eS) { out.neden = "yazilamadi"; return KS_ok(out); }
+    var geri = null;
+    try { geri = ozellik.getValue(); } catch (eG2) {}
+    out.deger = geri;
+    out.set = Number(geri) === KS_VFX_KARISIM_SCREEN;
+    if (!out.set) out.neden = "geriOkuma";
+    return KS_ok(out);
+  } catch (e) {
+    out.set = false;
+    out.neden = "hata";
+    try { out.error = String(e && e.message ? e.message : e); } catch (e2) {}
+    return KS_ok(out);
+  }
 }
 
 /* ---------- Hiz Rampasi (v3.2): basamakli dogal rampa ---------- */

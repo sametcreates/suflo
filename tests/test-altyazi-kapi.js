@@ -29,7 +29,11 @@ var TABAN = JSON.parse(oku("tests/fixtures/pro-kapi-5d153e7.json")).satirlar;
 // isPro ile açılır; ücretsizde yalnız önizleme); galeride Pro'suzken PRO rozeti.
 var BILINCLI_EK = {
   'js/captions.js: if (typeof Pro !== "undefined" && typeof Pro.isPro === "function" && !Pro.isPro() && typeof autoCaptionsIcerigi === "function" && autoCaptionsIcerigi()) { Pro.gate("yeniEfekt"); return; }': 1,
-  'js/captions.js: if (typeof Pro !== "undefined" && typeof Pro.isPro === "function" && !Pro.isPro()) {': 1
+  'js/captions.js: if (typeof Pro !== "undefined" && typeof Pro.isPro === "function" && !Pro.isPro()) {': 1,
+  // 3.7 Suflo Asistan (yeni özellik, var olan sınırlar aynı): gönderirken kendi 'asistan' kapısı (3 deneme hakkı, "Ücretsiz dene" aynı isteği yeniden gönderir)
+  'js/asistan-panel.js: if (typeof Pro !== "undefined" && !Pro.gate("asistan", { deneme: true, yeniden: function () { gonder(istek); } })) return;': 1,
+  // 3.7 Suflo Asistan: içerideki Pro aracında hak kalmadıysa (izinVar ok değil) aracın normal Pro penceresi, istek başına bir kez (yalnız pencere; kapı izinVar'da)
+  'js/asistan-panel.js: try { if (typeof Pro !== "undefined" && Pro.gate) Pro.gate(f); } catch (e) {}': 1
 };
 var simdi = {};
 fs.readdirSync(path.join(KOK, "js")).filter(function (f) { return /\.js$/.test(f); }).sort().forEach(function (f) {
@@ -45,7 +49,7 @@ var beklenen = JSON.parse(J(TABAN));
 Object.keys(BILINCLI_EK).forEach(function (k) { beklenen[k] = (beklenen[k] || 0) + BILINCLI_EK[k]; });
 var fazla = Object.keys(simdi).filter(function (k) { return simdi[k] !== beklenen[k]; });
 var eksik = Object.keys(beklenen).filter(function (k) { return !simdi[k]; });
-ok("Pro.gate / isPro / denemeAcik çağrı yerleri ve argümanları 5d153e7 ile aynı (+ yalnız bilinçli eklemeler: AutoCaptions Pro kapısı)",
+ok("Pro.gate / isPro / denemeAcik çağrı yerleri ve argümanları 5d153e7 ile aynı (+ yalnız bilinçli eklemeler: AutoCaptions Pro kapısı, 3.7 Suflo Asistan)",
   fazla.length === 0 && eksik.length === 0 && Object.keys(TABAN).length > 50, "fazla: " + fazla.join(" || ") + " eksik: " + eksik.join(" || "));
 ok("Premiere stilli katman: Pro.gate(\"overlay\", { deneme: true, … }) (3 deneme + filigran)",
   /Pro\.gate\("overlay", \{ deneme: true, yeniden: function \(\) \{ overlayUygula\(\)/.test(govde("async function overlayUygula(")));

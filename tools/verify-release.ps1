@@ -133,11 +133,16 @@ function Test-Archive([string]$path, [string]$kind) {
             '(^|/)js/model-ice-aktar\.js$',
             # 3.4 adim 20: Arac ara (Ctrl+K) saf modulu; app.js paleti ve captions.js onizleme tus ilgisi kullanir
             '(^|/)js/arac-ara\.js$',
+            # Yapay zeka (metin modeli) saglayicisi: captions.js chatConfig/chatCall bunsuz calismaz
+            '(^|/)js/ai-saglayici\.js$',
             # 3.4 Yapay zeka koprusu (MCP, Deneysel): eylem kaydi, panel sunucusu, Ayarlar karti ve stdio shim'i
             '(^|/)js/otomasyon\.js$',
             '(^|/)js/otomasyon-sunucu\.js$',
             '(^|/)js/otomasyon-panel\.js$',
             '(^|/)mcp/suflo-mcp\.js$',
+            # 3.7 Suflo Asistan: arac dongusu (saf) ve Yapay Zeka sekmesindeki kart
+            '(^|/)js/asistan-cekirdek\.js$',
+            '(^|/)js/asistan-panel\.js$',
             # 3.4 Otomatik Kesim canli esik: tepe zarfi / kesim haritasi (magiccut.js bunsuz eski akisa duser)
             '(^|/)js/sessizlik\.js$',
             # 3.4 adim 8: kesimden sonra altyazi (saf esleme modulu + kesim kartlarindaki eylem satiri)
@@ -146,6 +151,9 @@ function Test-Archive([string]$path, [string]$kind) {
             # Senkron dogrulama: ses zarfi / konusma baslangiclari ve kelime-kart hizalama motoru (saf moduller)
             '(^|/)js/ses-zarf\.js$',
             '(^|/)js/senkron\.js$',
+            # Ucretsiz VFX kutuphanesi (Make Big Films efektleri, izinle): saf cekirdek + panel; efekt dosyalari CDN'de, pakette yok
+            '(^|/)js/vfx-cekirdek\.js$',
+            '(^|/)js/vfx\.js$',
             # Senkron dogrulama arayuzu: rapor satiri, ses dalgasi seridi, sinir tasima (Caption Editor)
             '(^|/)js/senkron-ui\.js$',
             # 3.4 Yumusatma motoru (Rebound MIT uyarlamasi) ve anahtar kare kayitlari: Egri, Gecis, Zoom, Hareket bunlara dayanir

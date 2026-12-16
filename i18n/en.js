@@ -829,6 +829,12 @@
     "Kelimeler ve kartlar ses dalgasına oturur; raporla kontrol et, tek tıkla geri al.": "Words and cards snap to the waveform; check the report, undo in one click.",
     "Yeni efektler": "New effects",
     "Yeni altyazı efektleri en üstte": "New caption effects up top",
+    "Yazarak kurgu, yeni yapay zekâ modelleri, ücretsiz VFX": "Edit by typing, new AI models, free VFX",
+    "Ne yapmak istediğini yaz, Suflo kendi araçlarıyla yapsın: altyazı, sessizlik kesimi, marker. 3 ücretsiz deneme (Pro).": "Type what you want and Suflo does it with its own tools: captions, silence cuts, markers. 3 free tries (Pro).",
+    "Yeni yapay zekâ modelleri": "New AI models",
+    "Groq, Gemini, OpenRouter ya da bilgisayarında internetsiz çalışan Ollama; model eskirse Suflo kendisi yenisine geçer.": "Groq, Gemini, OpenRouter, or Ollama running offline on your computer; when a model is retired Suflo moves to a newer one by itself.",
+    "Ücretsiz VFX": "Free VFX",
+    "Patlama, duman, kıvılcım ve ateş efektleri tek tıkla timeline'da. Herkese ücretsiz.": "Explosion, smoke, spark and fire effects on the timeline in one click. Free for everyone.",
     "19 yeni altyazı efekti ve 12 animasyon: Altyazı Efektleri › Yeni'den birini seç, altyazın o efektle yazılsın (Pro).": "19 new caption effects and 12 animations: pick one in Caption Effects › New and your captions are written with it (Pro).",
     "Yeni şablonlar ve başlıklar": "New templates and titles",
     "14 altyazı şablonu ve 5 başlık animasyonu listelerin en üstünde, YENİ rozetiyle (Pro).": "14 caption templates and 5 title animations sit at the top of the lists with a NEW badge (Pro).",
@@ -4434,6 +4440,81 @@
     "Yapay zekâ köprüsü (MCP): Claude gibi bir asistan Suflo işlerini senin yerine yapar": "AI bridge (MCP): an assistant such as Claude runs Suflo tasks for you"
   });
 
+  /* ================= Suflo Asistan (3.7; js/asistan-cekirdek.js, js/asistan-panel.js) ================= */
+  add({
+    "Suflo Asistan": "Suflo Assistant",
+    "Asistan": "Assistant",
+    "Suflo Asistan: yazarak kurgu": "Suflo Assistant: edit by typing",
+    "Ne yapmak istediğini yaz; Suflo kendi araçlarıyla yapar. Sessizlik kesme ve hız rampası gibi yıkıcı adımlar önce onayını ister.":
+      "Type what you want; Suflo does it with its own tools. Destructive steps such as cutting silences or a speed ramp ask for your approval first.",
+    "Yalnız metin gider: ses ve görüntü bilgisayarından çıkmaz.": "Only text is sent: audio and video never leave your computer.",
+    "Yalnız metin (isteğin, altyazı metni, klip ve sekans adları) seçtiğin sağlayıcıya gider; ses ve görüntü bilgisayarından çıkmaz. Sağlayıcı:":
+      "Only text (your request, caption text, clip and sequence names) goes to the provider you chose; audio and video never leave your computer. Provider:",
+    "Yapay zekâ bu bilgisayarda çalışıyor, hiçbir şey bilgisayarından çıkmaz. Model:": "The AI runs on this computer; nothing leaves your computer. Model:",
+    "Asistan için bir yapay zekâ sağlayıcısı seç: Groq ve Gemini ücretsiz anahtarla çalışır, Ollama tamamen bu bilgisayarda.":
+      "Choose an AI provider for the assistant: Groq and Gemini work with a free key, Ollama runs entirely on this computer.",
+    "Ayarlar › Yapay zekâ'yı aç": "Open Settings › AI",
+    "Suflo Asistan sohbeti": "Suflo Assistant chat",
+    "Örnek istekler": "Example requests",
+    "Seçili klibe Türkçe altyazı oluştur": "Generate Turkish captions for the selected clip",
+    "Sessizlikleri bul ve kopya sekansta kes": "Find silences and cut them on a sequence copy",
+    "Altyazıdan YouTube bölüm marker'ları ekle": "Add YouTube chapter markers from the captions",
+    "Altyazıyı Vurucu görünümüyle timeline'a ekle": "Add the captions to the timeline with the Vurucu look",
+    "Ne yapayım? (Enter gönderir, Shift+Enter yeni satır)": "What should I do? (Enter sends, Shift+Enter for a new line)",
+    "Asistana yaz": "Write to the assistant",
+    "Gönder": "Send",
+    "Sohbeti temizle": "Clear chat",
+    "Sohbet yalnız bu oturumda tutulur, diske yazılmaz. Ücretsiz sağlayıcıların dakikalık sınırı var: sınıra takılırsan biraz bekleyip yeniden dene.":
+      "The chat is kept only for this session and never written to disk. Free providers have per-minute limits: if you hit one, wait a little and try again.",
+    "Düşünüyor…": "Thinking…",
+    "Durduruluyor…": "Stopping…",
+    "Çalışıyor: {}": "Working: {}",
+    "Altyazı oluşturuluyor… {}": "Generating captions… {}",
+    "— onaylanmadı": "— not approved",
+    "— Pro gerekli": "— Pro needed",
+    "— durduruldu": "— stopped",
+    "— başka onay bekliyor": "— another approval is pending",
+    "— Premiere meşgul": "— Premiere busy",
+    "— geçersiz istek": "— invalid request",
+    "— bilinmeyen araç": "— unknown tool",
+    "— iptal edildi": "— cancelled",
+    "— zaman aşımı": "— timed out",
+    "— sınır": "— limit",
+    "— olmadı": "— failed",
+    "Durduruldu.": "Stopped.",
+    "Adım sınırına ulaşıldı (istek başına en çok {} model turu, {} araç çağrısı); iş yarım kalmış olabilir. İsteği daha küçük parçalara bölerek yeniden dene.":
+      "Step limit reached (at most {} model rounds and {} tool calls per request); the work may be incomplete. Split the request into smaller parts and try again.",
+    "Araç çağrısı sınırına ulaşıldı (istek başına en çok {}); iş yarım kalmış olabilir. İsteği daha küçük parçalara bölerek yeniden dene.":
+      "Tool call limit reached (at most {} per request); the work may be incomplete. Split the request into smaller parts and try again.",
+    "Seçili model araç çağırmayı (tool calling) desteklemiyor, bu yüzden Suflo Asistan onunla çalışamaz. Ayarlar › Yapay zekâ'dan araç çağırmayı destekleyen başka bir model seç (ör. Groq'ta llama-3.3-70b-versatile, Gemini'de gemini-2.5-flash, Ollama'da qwen3 ya da llama3.1).":
+      "The selected model does not support tool calling, so Suflo Assistant cannot work with it. In Settings › AI, pick another model that supports tool calling (e.g. llama-3.3-70b-versatile on Groq, gemini-2.5-flash on Gemini, qwen3 or llama3.1 on Ollama).",
+    "Yapay zekâ boş ya da okunamayan bir yanıt döndü; yeniden dene.": "The AI returned an empty or unreadable answer; try again.",
+    "Asistan kurulamadı.": "The assistant could not start.",
+    "Asistan durdu.": "The assistant stopped.",
+    "Boş istek.": "Empty request.",
+    "Suflo Asistan yanıt verdi": "Suflo Assistant replied",
+    "Asistana dön": "Back to the assistant",
+    "Suflo Asistan onay bekliyor: {}": "Suflo Assistant is waiting for approval: {}",
+    "Görünümleri listele": "List looks",
+    "Görünüm seç": "Select look",
+    "Görünüm seç: {}": "Select look: {}",
+    "Stilli altyazı ekle": "Add styled captions",
+    "Sekme aç": "Open tab",
+    "Sekme aç: {}": "Open tab: {}",
+    "Hiçbir araç çalışmadı.": "No tool ran.",
+    "Altyazı oluşturma Altyazı sekmesinde sürüyor; durdurmak için oradaki İptal'i kullan.": "Caption generation keeps running in the Captions tab; use Cancel there to stop it.",
+    "Yapılanlar: {}.": "Done: {}.",
+    "Yapay zekâ hata verdi.": "The AI returned an error.",
+    "onaylanmadı": "not approved",
+    "Pro gerekli": "Pro needed",
+    "başka onay bekliyor": "another approval is pending",
+    "Premiere meşgul": "Premiere busy",
+    "geçersiz istek": "invalid request",
+    "bilinmeyen araç": "unknown tool",
+    "sınır": "limit",
+    "olmadı": "failed"
+  });
+
   /* ================= After Effects (experimental; js/ae-panel.js, js/ae-plan.js, jsx/host-ae.jsx) ================= */
   add({
     "After Effects (deneysel)": "After Effects (experimental)",
@@ -4537,6 +4618,44 @@
     "Eklenecek altyazi yok.": "There are no captions to add.",
     "Altyazi katmanlari eklenemedi: {}": "The caption layers couldn't be added: {}",
     "Suflo altyazilari kaldirilamadi: {}": "Suflo captions couldn't be removed: {}"
+  });
+
+  /* ================= Free VFX library (Make Big Films effects, with permission; index.html #tab-vfx, js/vfx.js) ================= */
+  add({
+    "patlama · duman · kıvılcım · ücretsiz": "explosions · smoke · sparks · free",
+    "Efekt ara… (patlama · duman · kıvılcım)": "Search effects… (explosion · smoke · sparks)",
+    "Efekt ara": "Search effects",
+    "VFX listesini yenile": "Refresh the VFX list",
+    "VFX kategorileri": "VFX categories",
+    "Efektler: Make Big Films · izinle": "Effects: Make Big Films · used with permission",
+    "makebigfilms.com tarayıcıda açılır": "Opens makebigfilms.com in your browser",
+    "4K ve saydam sürümler: makebigfilms.com": "4K and transparent versions: makebigfilms.com",
+    "ÜCRETSİZ": "FREE",
+    "Timeline'a ekle": "Add to timeline",
+    "Timeline'a ekleniyor…": "Adding to the timeline…",
+    "İndiriliyor… %{}": "Downloading… {}%",
+    "VFX listesi yükleniyor…": "Loading the VFX list…",
+    "VFX listesi alınamadı; internet bağlantını denetle": "Couldn't load the VFX list; check your internet connection",
+    "Bağlantı gelince yeniden dene.": "Try again once you're back online.",
+    "Yakında": "Coming soon",
+    "Ücretsiz VFX efektleri çok yakında burada olacak.": "Free VFX effects will be here very soon.",
+    "Aramayla eşleşen efekt yok.": "No effects match your search.",
+    "Efekt siyah zeminli gelir: görünmüyorsa Effect Controls › Opacity › Blend Mode'u Screen (Ekran) yap.":
+      "Effects come on a black background: if it doesn't show through, set Effect Controls › Opacity › Blend Mode to Screen.",
+    "Önce süren efekt işlemi bitsin.": "Wait for the current effect to finish first.",
+    "İndirme iptal edildi.": "Download cancelled.",
+    "Efekt indirilemedi: {}": "Couldn't download the effect: {}",
+    "Efekt dosyası doğrulanamadı (boyut ya da SHA-256 tutmadı); silindi.": "Couldn't verify the effect file (size or SHA-256 didn't match); it was deleted.",
+    "VFX klasörü hazırlanamadı.": "Couldn't prepare the VFX folder.",
+    "Efekt adresi geçersiz.": "The effect address is invalid.",
+    "Efekt eklenemedi": "Couldn't add the effect",
+    "Tarayıcı açılamadı: makebigfilms.com": "Couldn't open the browser: makebigfilms.com",
+    // categories written by tools/vfx-paketle.js ("Patlama" is already "Blast" elsewhere in the panel)
+    "Toz": "Dust",
+    "Duman": "Smoke",
+    "Kıvılcım": "Sparks",
+    "Ateş": "Fire",
+    "Namlu ateşi": "Muzzle flash"
   });
 
   /* ================= Captions: three-step flow (batch 4; index.html #cap-adimlar, js/altyazi-akis.js) ================= */
@@ -4666,15 +4785,83 @@
     "dalga sürükleme": "waveform drag"
   });
 
+  /* ============ Settings › AI (text model): js/ai-saglayici.js + js/app.js aiSaglayiciAyarlari ============ */
+  add({
+    "Yapay zekâ (metin modeli)": "AI (text model)",
+    "Ayarlar › Yapay zekâ": "Settings › AI",
+    "Viral anlar, çeviri, bölümler, B-roll fikirleri ve kanca başlığı bu modeli kullanır. Yalnız metin (transkript) gönderilir; ses ve video asla gönderilmez.":
+      "Viral moments, translation, chapters, B-roll ideas and Hook title use this model. Only text (the transcript) is sent; audio and video never are.",
+    "Sağlayıcı": "Provider",
+    "Otomatik: mevcut ayar": "Auto: current setting",
+    "Groq (ücretsiz)": "Groq (free)",
+    "Google Gemini (ücretsiz katman)": "Google Gemini (free tier)",
+    "OpenRouter (ücretsiz modeller)": "OpenRouter (free models)",
+    "Ollama (bilgisayarında, internetsiz)": "Ollama (on your computer, offline)",
+    "sağlayıcının API anahtarı": "the provider's API key",
+    "Otomatik: sağlayıcı modeli kaldırırsa Suflo listeden yenisini seçer": "Auto: if the provider retires the model, Suflo picks a new one from its list",
+    "Otomatik (önerilen)": "Auto (recommended)",
+    "Sağlayıcının model listesini getir": "Fetch the provider's model list",
+    "Modelleri getir": "Fetch models",
+    "Küçük bir deneme isteği gönderir": "Sends one small test request",
+    "Bağlantıyı sına": "Test connection",
+    "Otomatik: Motor › Bulut yedeği'ndeki bağlantı ve anahtar kullanılır (anahtar varsa Groq, OpenAI seçiliyse OpenAI).":
+      "Auto: uses the connection and key from Engine › Cloud fallback (Groq when a key is set, OpenAI when OpenAI is selected).",
+    "Ücretsiz anahtar: console.groq.com/keys. Boş bırakırsan Bulut yedeği'nin anahtarı kullanılır.":
+      "Free key: console.groq.com/keys. Leave it empty to use the Cloud fallback key.",
+    "Ücretsiz anahtar: aistudio.google.com. Ücretsiz katmanda Google, istemleri ürünlerini geliştirmek için kullanabilir.":
+      "Free key: aistudio.google.com. On the free tier Google may use your prompts to improve its products.",
+    "Anahtar: openrouter.ai/keys. Otomatik seçim yalnız ücretsiz (:free) modelleri kullanır.":
+      "Key: openrouter.ai/keys. Automatic selection only uses free (:free) models.",
+    "Hiçbir şey bilgisayarından çıkmaz. Önce ollama.com'dan Ollama'yı kur ve bir model indir (ör. ollama pull llama3.2); anahtar gerekmez.":
+      "Nothing leaves your computer. First install Ollama from ollama.com and download a model (e.g. ollama pull llama3.2); no key needed.",
+    "Ücretli: kullanım OpenAI hesabına yansır. Boş bırakırsan Bulut yedeği'nin anahtarı kullanılır.":
+      "Paid: usage is billed to your OpenAI account. Leave it empty to use the Cloud fallback key.",
+    "OpenAI uyumlu herhangi bir sunucu (LM Studio, vLLM…): taban adresi yaz, ör. http://localhost:1234/v1. Anahtar gerekmiyorsa boş bırak.":
+      "Any OpenAI-compatible server (LM Studio, vLLM…): enter its base URL, e.g. http://localhost:1234/v1. Leave the key empty if none is needed.",
+    "Sağlayıcı bir modeli kaldırırsa Suflo listeden yeni bir metin modeli seçip hatırlar.":
+      "If the provider retires a model, Suflo picks a new text model from its list and remembers it.",
+    // js/app.js status line
+    "Önce Motor › Bulut yedeği'nde API anahtarı gir ya da yukarıdan bir sağlayıcı seç.": "First enter an API key in Engine › Cloud fallback, or pick a provider above.",
+    "Önce endpoint adresini yaz.": "Enter the endpoint URL first.",
+    "Önce API anahtarını gir.": "Enter the API key first.",
+    "Modeller getiriliyor…": "Fetching models…",
+    "{} metin modeli bulundu ({})": "{} text models found ({})",
+    "Sağlayıcı hiç metin modeli listelemedi ({})": "The provider listed no text models ({})",
+    "Bağlantı sınanıyor…": "Testing connection…",
+    "Bağlantı tamam: {} · {}": "Connection OK: {} · {}",
+    // js/ai-saglayici.js errors (the API key is never part of a message)
+    "Yapay zekâ": "AI",
+    "{} ücretsiz kotası doldu; birkaç dakika sonra dene ya da Ayarlar › Yapay zekâ'dan başka sağlayıcı seç.":
+      "{} free quota is used up; try again in a few minutes or pick another provider in Settings › AI.",
+    "{} kotası doldu ya da istek sınırına takıldın; birkaç dakika sonra dene ya da Ayarlar › Yapay zekâ'dan başka sağlayıcı seç.":
+      "{} quota is used up or you hit its rate limit; try again in a few minutes or pick another provider in Settings › AI.",
+    "{} API anahtarını kabul etmedi; Ayarlar › Yapay zekâ'dan anahtarı kontrol et ya da yeni bir anahtar oluştur.":
+      "{} rejected the API key; check the key in Settings › AI or create a new one.",
+    "Ollama'ya bağlanılamadı: Ollama çalışmıyor. Ollama'yı başlat (kurulu değilse ollama.com'dan kur ve bir model indir, ör. ollama pull llama3.2), sonra tekrar dene.":
+      "Could not connect to Ollama: Ollama is not running. Start Ollama (if it is not installed, install it from ollama.com and download a model, e.g. ollama pull llama3.2), then try again.",
+    "{} sunucusuna bağlanılamadı ({}); internet bağlantını ya da vekil sunucu ayarını kontrol et.":
+      "Could not connect to the {} server ({}); check your internet connection or proxy setting.",
+    "Ollama'da kullanılabilir bir metin modeli yok ({}); terminalde ollama pull llama3.2 ile bir model indir, sonra tekrar dene.":
+      "Ollama has no usable text model ({}); download one in a terminal with ollama pull llama3.2, then try again.",
+    "{} bu modeli sunmuyor ({}) ve yerine geçecek bir metin modeli bulunamadı; Ayarlar › Yapay zekâ › Modelleri getir ile bir model seç.":
+      "{} does not offer this model ({}) and no replacement text model was found; pick a model with Settings › AI › Fetch models.",
+    "{} yanıtı okunamadı: {}": "Could not read the {} response: {}",
+    "{} hata verdi (HTTP {}): {}": "{} returned an error (HTTP {}): {}",
+    "yanıt yok": "no response",
+    "boş yanıt": "empty response",
+    "ayrıntı yok": "no details",
+    "yapılandırma yok": "not configured"
+  });
+
   var KEEP = ["Suflo", "Suflo Pro", "Suflo Doctor", "SUFLO PRO", "SUFLO CAPTION EDITOR", "PREMIERE CREATOR STUDIO", "PRO", "PREMIERE", "AFTER EFFECTS",
     "Suflo altyazi",   // After Effects: Suflo's layer comment marker (js/ae-plan.js ISARET; never shown in the panel)
-    "PREMIERE READY", "SFX", "Emoji Assets", "PNG · WEBP · GIF", "Motion BG", "ffmpeg", "In → Out", "Creator Punch", "Clean Pill", "Bold Box",
+    "PREMIERE READY", "SFX", "Emoji Assets", "PNG · WEBP · GIF", "Motion BG", "VFX", "ffmpeg", "In → Out", "Creator Punch", "Clean Pill", "Bold Box",
     "SaaS Glass", "Reels", "Pop", "Premium", "Karaoke", "YouTube", "Azərbaycanca", "Azərbaycan", "English", "Deutsch", "Español",
     "Français", "Português", "Italiano", "Anton", "Archivo Black", "Bebas Neue", "Bungee", "Lora", "Montserrat", "Arial", "Impact",
     "Bangers", "Inter", "Poppins", "Nunito", "Libre Caslon Display", "Exo 2", "Chakra Petch",
     "Verdana", "Tahoma", "Georgia", "Trebuchet MS", "Courier New", "Apple", "Twemoji", "SRT", "WebVTT", "ASS · stilli", "TXT", "Enter",
     "Ctrl+Enter", "Alt+Enter", "Shift+Enter", "Instagram Reels", "TikTok", "Jump Cut", "Snap-In", "BPM", "native", "Slide", "Zoom", "Fade", "MOGRT",
-    "Neon", "✦ Smart SFX 2.0", "Smart SFX 2.0", "loop", "GPU:", "OpenAI", "Endpoint", "Premiere", "Pro Cloud", "AUTO", "Emoji CDN",
+    "Neon", "✦ Smart SFX 2.0", "Smart SFX 2.0", "loop", "GPU:", "OpenAI", "Endpoint", "Groq", "Ollama", "OpenRouter", "Google Gemini", "http://localhost:1234/v1", "Model", "Premiere", "Pro Cloud", "AUTO", "Emoji CDN",
     "SRT · VTT · TXT + caption track", "MIT · sametcreates", "Platform", "https://…/v1/audio/transcriptions", "gsk_… / sk-…",
     "suflo => Suflo sametkreyts => sametcreates rils => Reels", "https://assets.suflo.app/emoji/v1/catalog.json", "XXXX-XXXX-XXXX-XXXX",
     "Podcast (−16 LUFS)", "YouTube / Shorts (−14 LUFS)", "Normal", "Aa", "-38 dB", "6 dB", "400 ms", "2 sn", "12 sn",

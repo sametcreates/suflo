@@ -282,6 +282,16 @@ their own licenses; they are listed here for transparency.
     (SPDX: `GPL-3.0-or-later`), Windows fallback;
   - martin-riedl.de macOS builds (https://ffmpeg.martin-riedl.de/) and evermeet.cx
     (https://evermeet.cx/ffmpeg/, Intel Macs only): GPL builds of FFmpeg.
+- Free VFX library (Library › VFX; `js/vfx.js`) — free effects by Make Big Films
+  (https://www.makebigfilms.com), © BIGFILMS, LLC. Distributed inside Suflo with the owner's
+  permission, free for every Suflo user. The panel downloads them on demand from
+  `https://assets.suflo.app/vfx/v1/` (size and SHA-256 checked). They are downscaled versions of the
+  originals (at most 1920×1080, H.264, transparency composited on black for the Screen blend mode),
+  made with `tools/vfx-paketle.js`; the original 4K / alpha versions are available at makebigfilms.com.
+  The effect files are not in this repository or the Suflo package and are not licensed for
+  redistribution outside Suflo.
+  Kaynak: Make Big Films'in ücretsiz efektleri, sahibinin izniyle yalnız Suflo içinde ücretsiz; küçültülmüş,
+  siyah zeminli H.264 sürümler. Özgün 4K ve saydam sürümler makebigfilms.com'da. Suflo dışında dağıtılamaz.
 - yt-dlp — https://github.com/yt-dlp/yt-dlp, The Unlicense (SPDX: `Unlicense`), public domain.
   Downloaded only when the user first uses the YouTube downloader (3.3): the latest release's
   platform executable (`yt-dlp.exe` on Windows, `yt-dlp_arm64.exe` on ARM Windows when listed,

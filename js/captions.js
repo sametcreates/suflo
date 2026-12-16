@@ -5108,38 +5108,47 @@ window.KCaptions = (function () {
     es: "Spanish", fr: "French", pt: "Portuguese", it: "Italian", nl: "Dutch", ja: "Japanese"
   };
 
+  /*
+   * Metin modeli (js/ai-saglayici.js, SufloAI): Ayarlar › Yapay zekâ. aiProvider "auto" (varsayılan) eski
+   * davranışın aynısı (Motor › Bulut yedeği'nin bağlantısı ve anahtarı). Dönüş biçimi tüm çağıranlar için
+   * aynı: { url, model, key, … } ya da null; çağıranlar gövdeye model: cfg.model koyar.
+   */
   function chatConfig() {
-    var s = K.settings();
-    if (s.provider === "openai" && s.apiKey) {
-      return { url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini", key: s.apiKey };
-    }
-    if (s.provider === "custom" && s.endpoint && s.apiKey) {
-      return {
-        url: s.endpoint.replace(/\/audio\/transcriptions.*$/, "/chat/completions"),
-        model: "llama-3.3-70b-versatile", key: s.apiKey
-      };
-    }
-    // local dahil: anahtar varsa Groq'un ücretsiz LLM'i
-    if (s.apiKey) {
-      return { url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile", key: s.apiKey };
-    }
-    return null;
+    return SufloAI.yapilandir(K.settings());
   }
 
-  async function chatCall(cfg, bodyObj) {
-    if (K.nodeOK) {
-      var r = await K.httpJson(cfg.url, { "Authorization": "Bearer " + cfg.key }, bodyObj);
-      if (r.status === 0) throw new Error("Bağlantı hatası: " + String(r.body).slice(0, 140));
-      if (r.status < 200 || r.status >= 300) throw apiError(r.status, r.body);
-      return JSON.parse(r.body);
-    }
-    var res = await fetch(cfg.url, {
-      method: "POST",
-      headers: { "Authorization": "Bearer " + cfg.key, "Content-Type": "application/json" },
-      body: JSON.stringify(bodyObj)
-    });
-    if (!res.ok) throw apiError(res.status, await res.text());
-    return await res.json();
+  // Node yokken (tarayıcı önizlemesi) fetch ile; ağ hatası status 0 olur
+  function fetchIstek(url, headers, bodyObj) {
+    var h = {};
+    for (var k in headers) if (headers.hasOwnProperty(k)) h[k] = headers[k];
+    var secenek = { method: bodyObj ? "POST" : "GET", headers: h };
+    if (bodyObj) { h["Content-Type"] = "application/json"; secenek.body = JSON.stringify(bodyObj); }
+    return fetch(url, secenek).then(function (res) {
+      return res.text().then(function (t) { return { status: res.status, body: t }; });
+    }, function (e) { return { status: 0, body: String(e && e.message ? e.message : e) }; });
+  }
+
+  function aiDeps() {
+    return {
+      httpJson: K.nodeOK ? K.httpJson : fetchIstek,
+      httpGet: K.nodeOK ? function (url, headers) { return K.httpGet(url, headers, { timeout: 20000 }); }
+        : function (url, headers) { return fetchIstek(url, headers, null); },
+      // Model kalktı, /models'tan yenisi seçildi: sağlayıcı (özel uçta adres) başına hatırla. Elle seçilen
+      // model kalktıysa seçim Otomatik'e döner (her çağrıda önce ölü modeli denemesin).
+      kaydet: function (model, cfg, eski) {
+        var s = K.settings();
+        if (!s.aiModelOto || typeof s.aiModelOto !== "object" || Array.isArray(s.aiModelOto)) s.aiModelOto = {};
+        s.aiModelOto[cfg.otoAnahtar || cfg.saglayici] = model;
+        if (s.aiModel && s.aiModel === eski) s.aiModel = "";
+        K.saveSettings();
+        K.log("[ai] " + (cfg.saglayici || "?") + ": " + eski + " kullanılamıyor, " + model + " seçildi");
+        try { document.dispatchEvent(new CustomEvent("suflo:ai-model", { detail: { model: model } })); } catch (eE) {}
+      }
+    };
+  }
+
+  function chatCall(cfg, bodyObj) {
+    return SufloAI.cagir(cfg, bodyObj, aiDeps());
   }
 
   /*
@@ -6697,6 +6706,9 @@ window.KCaptions = (function () {
    */
   var katmanIptal = null;
   var katmanHazirlaniyor = false;
+  // 3.7 Suflo Asistan / köprü (mcpStilliEkle): overlayUygula sonucu döndürmez (düğmeler bildirimle söyler); son çalıştırmanın
+  // sonucu burada tutulur: yerleşen katman { iz, satir, yeniIz, filigran, yerel } ya da yakalanan hata
+  var sonKatman = null, sonKatmanHata = null;
   var katmanIptalAcilis = 0;   // düğmenin göründüğü an: çift tıkın ikinci tıkı işi hemen iptal etmesin
   function katmanIptalGoster(goster) {
     var b = el("cap-uygula-iptal");
@@ -7031,6 +7043,7 @@ window.KCaptions = (function () {
         status("");
         var ek = CMJ.bildirimEkleri({ font: fontSec, vurguKaybi: plan.vurguKaybi, logo: logoVar, konusmaci: konusmaciVar, konumYok: konumYok || olcekYok,
           anim: CMJ.animasyonNotu ? CMJ.animasyonNotu(ayar) : "" });
+        sonKatman = { iz: String(prep.trackName || ""), satir: plan.satirSayisi, yeniIz: false, filigran: false, yerel: true };
         KApp.toast(plan.satirSayisi + " altyazı kartı · " + plan.parcalar.length + " Premiere klibi · " + prep.trackName + " · render yok" +
           (ek.length ? " · " + ek.join(" · ") : ""), ek.length ? "warn" : "good", 9000);
         yildizIste();
@@ -7224,12 +7237,14 @@ window.KCaptions = (function () {
         });
       }
 
+      sonKatman = { iz: String(yer.trackName || ""), satir: cs.length, yeniIz: !!yer.newTrack, filigran: !!filigranli, yerel: false };
       var mb = (K.fs.statSync(cikti).size / 1048576).toFixed(1);
       uygulaDurumu("");
       KApp.toast("Altyazı " + yer.trackName + " katmanına eklendi" +
         (yer.newTrack ? " (yeni katman açıldı)" : "") + " · " + mb + " MB", "good", 8000);
       yildizIste();
     } catch (e) {
+      sonKatmanHata = e || new Error("?");
       // 3. adımdaki satır ve bildirim: başarısız stilli ekleme sessiz kalmasın (apply() ve MOGRT gibi)
       if (e && e.iptal) { uygulaDurumu("İptal edildi", "warn"); KApp.toast("Altyazı katmanı iptal edildi; timeline'a dokunulmadı.", "warn", 6000); }
       else { var hm = "✕ " + K.hataYardimi(e); uygulaDurumu(hm, "bad"); KApp.toast(hm, "bad", 9000); }
@@ -7300,12 +7315,13 @@ window.KCaptions = (function () {
     var kaliteAnahtari = stilIle ? "style" : "normal";
     var kaliteMesaj = kritik + " critical caption issue(s): the red lines in the Suflo editor. Fix them first; applying anyway is only possible from the Suflo panel.";
     var yeniIzMesaj = "Captions were already applied to this sequence: Premiere would add a SECOND caption track. Only the user can confirm that in the Suflo panel.";
-    if (mcp && !stilIle && (kritik > 0 || uygulananSekans[sekans])) {
+    // 3.7: köprü / asistan stilli katmanda da kalite uyarısının "yine de uygula" ikinci tıkını kuramaz ve geçemez
+    if (mcp && (kritik > 0 || (!stilIle && uygulananSekans[sekans]))) {
       // Köprü: panelin aynı uyarısı gösterilir, düğmeler "yine de" durumuna KURULMAZ
       var mUyari = kritik > 0
         ? kritik + " kritik altyazı sorunu var. Önce kırmızı satırları kontrol et veya Nizami düzelt'i kullan."
         : "";
-      if (uygulananSekans[sekans]) {
+      if (!stilIle && uygulananSekans[sekans]) {
         mUyari += (mUyari ? " " : "") + "Bu sekansa zaten altyazı uygulandı; devam etmek yeni bir altyazı izi ekler.";
       }
       KApp.toast(mUyari, "warn", 9000);
@@ -7608,6 +7624,51 @@ window.KCaptions = (function () {
     if (!r || typeof r !== "object" || r.stil) return { ok: false, hata: "uygulanamadi", mesaj: "Not applied." };
     if (!r.ok) return { ok: false, hata: r.kod || "uygulanamadi", mesaj: r.mesaj || "Not applied." };
     return { ok: true, satir: satir, iz: true };
+  }
+
+  /*
+   * 3.7 suflo_stilli_altyazi_ekle (Suflo Asistan ve köprü): "… ile ekle" (stilli Uygula) düğmesiyle aynı yol: apply(true, { mcp })
+   * → overlayUygula, kendi kapılarıyla (yeni koleksiyon denemesiz Pro.gate("yeniEfekt"), "overlay" denemesi, emoji bekçisi,
+   * render İptal'i). Yalnız Altyazı Efektleri görünümü: Premiere şablonu (MOGRT) seçiliyse ayrı kapısı ("mogrt") olduğundan
+   * eklenmez, nedeni döner. Sonuç dosya yolu taşımaz: satır sayısı, iz adı, yeni iz açıldı mı, filigran.
+   */
+  async function mcpStilliEkle() {
+    if (!segments.length) return { ok: false, hata: "altyazi_yok", mesaj: "There are no captions in the Suflo editor." };
+    if (katmanIptal || katmanHazirlaniyor) return { ok: false, hata: "mesgul", mesaj: "A styled caption layer is already being prepared in Suflo." };
+    if (secilenMogrt) return { ok: false, hata: "sablon_secili", mesaj: "A Premiere template (MOGRT) is selected in the Captions tab. Select a Caption Effects look first (suflo_gorunum_sec)." };
+    if (!secilenMotorStili) return { ok: false, hata: "gorunum_yok", mesaj: "No Caption Effects look is selected. Select one first (suflo_gorunumler, suflo_gorunum_sec)." };
+    sonKatman = null; sonKatmanHata = null;
+    var r = await apply(true, { mcp: true });
+    if (r && r.ok === false) return { ok: false, hata: r.kod || "uygulanamadi", mesaj: r.mesaj || "Not applied." };
+    if (sonKatman) {
+      var k = sonKatman;
+      return { ok: true, satir: k.satir, iz: k.iz, yeni_iz: k.yeniIz, filigran: k.filigran, premiere_yerel: k.yerel };
+    }
+    if (sonKatmanHata) {
+      if (sonKatmanHata.iptal) return { ok: false, hata: "iptal", mesaj: "The styled caption layer was cancelled; the timeline was not changed." };
+      return { ok: false, hata: "uygulanamadi", mesaj: String(K.hataYardimi ? K.hataYardimi(sonKatmanHata) : (sonKatmanHata.message || sonKatmanHata)) };
+    }
+    // Kapıda / bekçide durdu (düğme gibi kendi penceresini ya da uyarısını gösterdi): nedeni çağırana
+    var izin = typeof Pro !== "undefined" && Pro.izinVar ? Pro.izinVar : null;
+    if (izin && autoCaptionsIcerigi() && !izin("yeniEfekt").ok) {
+      return { ok: false, hata: "pro_gerekli", mesaj: "The selected look is from the New collection: adding it needs Suflo Pro (no free trial). Previewing stays free; pick another look to use a trial." };
+    }
+    if (izin && !izin("overlay").ok) return { ok: false, hata: "pro_gerekli", mesaj: "The styled caption layer needs Suflo Pro (no free trial credits left)." };
+    if (el("cap-emoji-atla") && !el("cap-emoji-atla").hidden) {
+      return { ok: false, hata: "emoji", mesaj: "The captions contain emoji, which the styled layer cannot draw. Use suflo_altyazi_kanala (Premiere draws emoji) or remove the emoji in the editor." };
+    }
+    var d = el("cap-uygula-durum");
+    return { ok: false, hata: "uygulanamadi", mesaj: (d && d.textContent) || "Not applied." };
+  }
+
+  // Süren stilli katman render'ını durdur (asistanın Durdur'u; panelin İptal düğmesiyle aynı jeton). Render yoksa false
+  function stilliIptal() {
+    var j = katmanIptal;
+    if (!j || j.iptalEdildi) return false;
+    if (K.log) K.log("[katman] asistan durdurdu");
+    uygulaDurumu("İptal ediliyor…", "warn");
+    j.iptal();
+    return true;
   }
 
   // SRT / VTT / TXT yalnız proje klasörüne (yol seçilemez); var olan dosyanın üstüne yazılmaz
@@ -8309,6 +8370,7 @@ window.KCaptions = (function () {
     // Bulut LLM (Groq/OpenAI) — ceviri ile ayni ayar ve anahtar
     chatConfig: chatConfig,
     chatCall: chatCall,
+    aiDeps: aiDeps,
     // Bolum/viral basliklari ekrandaki metnin dilinde: ceviri varsa hedef dil
     language: function () { return (ceviriDili && ceviriVar() ? ceviriDili : "") || (cevrimdisiEn() ? "en" : "") || algilananDil || (el("cap-lang") && el("cap-lang").value) || arayuzDili(); },
     refreshMogrtStyles: refreshMogrtStyles,
@@ -8318,6 +8380,9 @@ window.KCaptions = (function () {
     mcpOlustur: mcpOlustur,
     mcpKanala: mcpKanala,
     mcpDisari: mcpDisari,
+    // 3.7 Suflo Asistan: stilli altyazı katmanı (Uygula ile aynı yol) ve süren render'ın iptali
+    mcpStilliEkle: mcpStilliEkle,
+    stilliIptal: stilliIptal,
     mesgulMu: function () { return busy; }
   };
 })();

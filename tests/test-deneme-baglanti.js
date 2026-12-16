@@ -46,7 +46,9 @@ var SITELER = [
   // Pro denetimi: Sahne algılama kendi 'sahne' anahtarında (eskiden denemesiz 'cut' kapısı; Otomatik kesim denemeliydi).
   // Tarama hak düşürmez; hak ilk timeline çıktısında (marker ya da bölme) yalnız başarıda, analiz başına bir kez
   ["js/sahneler.js", "async function analyze()", "sahne", null, false],
-  ["js/sahneler.js", "async function uygula(bol)", "sahne", "if (!r.ok) throw", true]
+  ["js/sahneler.js", "async function uygula(bol)", "sahne", "if (!r.ok) throw", true],
+  // 3.7 Suflo Asistan: hak yalnız istek en az bir başarılı yazma / yıkıcı eylemle bittiyse (okuma soruları, başarısız istekler bedava)
+  ["js/asistan-panel.js", "function gonder(hazir)", "asistan", "if (s.yazdi &&", true]
 ];
 var kapiliOzellikler = {};
 SITELER.forEach(function (s) {
@@ -66,8 +68,8 @@ SITELER.forEach(function (s) {
   var hata = g.search(/\n    \} catch \(/);
   ok(ad + ": hak yalnız başarı denetiminden sonra düşer", basari > 0 && harca > basari && (hata === -1 || harca < hata), "basari " + basari + " harca " + harca + " catch " + hata);
 });
-var DOKUZ = ["cut", "textcut", "highlights", "zoom", "transitions", "audioclean", "overlay", "translate", "beat", "speedramp", "offlineTranslate", "youtube", "curves", "sahne"];
-ok("14 özelliğin hepsi deneme kapısında", DOKUZ.every(function (f) { return kapiliOzellikler[f]; }), Object.keys(kapiliOzellikler).join(","));
+var DOKUZ = ["cut", "textcut", "highlights", "zoom", "transitions", "audioclean", "overlay", "translate", "beat", "speedramp", "offlineTranslate", "youtube", "curves", "sahne", "asistan"];
+ok("15 özelliğin hepsi deneme kapısında", DOKUZ.every(function (f) { return kapiliOzellikler[f]; }), Object.keys(kapiliOzellikler).join(","));
 ok("deneme listesi deneme.js ile aynı", JSON.stringify(require(path.join(KOK, "js", "deneme.js")).OZELLIKLER) === JSON.stringify(DOKUZ));
 
 /* ---------------- 2) deneme almayan kapılar ---------------- */
@@ -86,7 +88,7 @@ jsDosyalari.forEach(function (f) {
     }
   });
 });
-ok("tarama deneme kapılarını buluyor (22 kapı: 21 araç + rehberin stil adımı)", denemeli.length === 22, denemeli.join(" | "));
+ok("tarama deneme kapılarını buluyor (23 kapı: 22 araç + rehberin stil adımı; 3.7: Suflo Asistan)", denemeli.length === 23, denemeli.join(" | "));
 // 3.4 Yapay zekâ köprüsü (MCP): kurucu kademesi "köprüyü açmak Pro gerektirir" (deneme hakkı yok; Shorts Paketi /
 // Podcast Modu gibi). İnceleme bulgusu: açılış Pro.gate("mcp", { deneme: true }) ile 3 deneme oturumu veriyordu.
 var kopruAc = govde(oku("js/otomasyon-panel.js"), "async function ac(ev)");

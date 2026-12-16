@@ -135,6 +135,8 @@
     { id: "kanca-ekle", ad: "Kanca başlığı ekle", tab: "kanca", hedef: ["kanca-ekle"], pro: "overlay", anahtar: "kanca baslik hook title shorts" },
     { id: "youtube-indir", ad: "YouTube'dan indir", tab: "youtube", hedef: ["yt-url"], pro: "youtube", anahtar: ["youtube indir video download", "mp3", "mp4"] },
     { id: "ayar-motor", ad: "Ayarlar › Motor", tab: "settings", hedef: ["grp-motor"], anahtar: "motor model whisper gpu cozme bulut yedegi engine" },
+    { id: "ayar-ai", ad: "Ayarlar › Yapay zekâ", tab: "settings", hedef: ["grp-ai"],
+      anahtar: "yapay zeka ai llm metin modeli saglayici groq gemini openrouter ollama openai ceviri viral provider text model" },
     { id: "model-ice-aktar", ad: "Model dosyası içe aktar", tab: "settings", hedef: ["set-model-ice"], anahtar: "model bin cevrimdisi offline import" },
     { id: "ayar-dil", ad: "Ayarlar › Arayüz dili", tab: "settings", hedef: ["set-ui-lang"], anahtar: "dil ingilizce turkce language english" },
     { id: "ayar-marka", ad: "Ayarlar › Marka Kiti", tab: "settings", hedef: ["grp-marka-kiti"], anahtar: "marka kiti logo renk font brand kit" },
@@ -143,6 +145,9 @@
     { id: "kaynak-sina", ad: "Model kaynaklarını sına", tab: "settings", hedef: ["set-doctor-kaynak"],
       anahtar: "doctor huggingface hf mirror ag baglanti vekil proxy network test model sources" },
     // 3.4 adım 22: köprüyü açmak Pro ('mcp', deneme hakkı yok); her eylem ayrıca kendi aracının kapısından geçer
+    // 3.7 Suflo Asistan: Yapay Zekâ sekmesinin üstündeki kart (Pro 'asistan', 3 deneme); AI sağlayıcı yoksa ayar düğmesi
+    { id: "asistan", ad: "Suflo Asistan", tab: "mcp", hedef: ["asistan-girdi", "asistan-ayar", "grp-asistan"], pro: "asistan",
+      anahtar: "asistan sohbet yazarak kurgu komut istek chat assistant prompt type to edit" },
     { id: "ayar-mcp", ad: "Yapay zekâ köprüsü (MCP) › Köprüyü aç", tab: "mcp", hedef: ["mcp-ac", "grp-mcp"], pro: "mcp",
       anahtar: "mcp claude asistan otomasyon yapay zeka ai assistant automation bridge" },
     { id: "sorun-bildir", ad: "Sorun bildir", tab: "settings", hedef: ["set-report"], anahtar: "destek gunluk hata support log bug" },
@@ -171,6 +176,7 @@
     "tab:sfx": "ses efekti sound effect",
     "tab:emoji-assets": "emoji png gif",
     "tab:motionbg": "background arka plan overlay",
+    "tab:vfx": "vfx efekt patlama duman kivilcim ates namlu toz explosion smoke sparks fire muzzle flash dust ucretsiz free",
     "tab:settings": "ayar settings lisans license dil language motor engine"
   };
 

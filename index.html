@@ -161,6 +161,11 @@
       <span class="ky-kilit" data-kilit>PRO</span>
       <span class="ky-adet" id="motionbg-sayac">30</span>
     </button>
+    <button class="ky-oge" data-tab="vfx">
+      <span class="ky-ikon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v3.2M10 14.3v3.2M2.5 10h3.2M14.3 10h3.2M4.7 4.7l2.2 2.2M13.1 13.1l2.2 2.2M15.3 4.7l-2.2 2.2M6.9 13.1l-2.2 2.2"/><circle cx="10" cy="10" r="2.2"/></svg></span>
+      <span class="ky-metin"><b>VFX <em class="ky-yeni">YENİ</em></b><i>patlama · duman · kıvılcım · ücretsiz</i></span>
+      <span class="ky-adet" id="vfx-sayac" hidden>0</span>
+    </button>
 
     <div class="ky-alt">
       <button class="ky-oge" data-tab="settings">
@@ -2376,6 +2381,33 @@
     </div>
   </section>
 
+  <!-- ================= VFX (ücretsiz: Make Big Films efektleri, izinle; js/vfx.js + js/vfx-cekirdek.js) ================= -->
+  <section id="tab-vfx" class="tabpane">
+    <div class="sfx-head">
+      <div class="search-wrap">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10.5 10.5 L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="vfx-ara" type="text" placeholder="Efekt ara…  (patlama · duman · kıvılcım)" aria-label="Efekt ara">
+      </div>
+      <button id="vfx-yenile" class="btn tiny" type="button" title="VFX listesini yenile" aria-label="VFX listesini yenile">⟳</button>
+    </div>
+    <div id="vfx-kategoriler" class="vfx-cipler" role="group" aria-label="VFX kategorileri" hidden></div>
+    <div class="vfx-atif">
+      <span class="vfx-atif-metin">Efektler: Make Big Films · izinle</span>
+      <button id="vfx-kaynak" class="link-btn vfx-kaynak" type="button" title="makebigfilms.com tarayıcıda açılır">4K ve saydam sürümler: makebigfilms.com</button>
+    </div>
+    <div id="vfx-is" class="vfx-is" role="status" hidden>
+      <span id="vfx-is-metin" class="vfx-is-metin">İndiriliyor…</span>
+      <button id="vfx-iptal" class="btn tiny vfx-iptal" type="button">İptal</button>
+      <span class="vfx-cubuk"><i id="vfx-is-cubuk"></i></span>
+    </div>
+    <div id="vfx-durum" class="empty-state vfx-durum" hidden>
+      <b id="vfx-durum-baslik"></b>
+      <p id="vfx-durum-metin"></p>
+      <button id="vfx-yeniden" class="btn primary" type="button" hidden>Yeniden dene</button>
+    </div>
+    <div id="vfx-grid" class="vfx-grid"></div>
+  </section>
+
   <!-- ================= EMOJI ASSETS (ücretsiz — asla paywall'a girmez) ================= -->
   <section id="tab-emoji-assets" class="tabpane">
     <div id="emoji-assets-main">
@@ -2411,6 +2443,33 @@
   <!-- ================= AYARLAR ================= -->
   <!-- Yapay zekâ köprüsü (MCP): 3.4.2'den beri sol menüde kendi sekmesi (önceden Ayarlar içindeydi) -->
   <section id="tab-mcp" class="tabpane">
+    <!-- Suflo Asistan (3.7): yazarak kurgu, köprüyle aynı eylemler; js/asistan-cekirdek.js + js/asistan-panel.js -->
+    <div class="set-group asistan-kart" id="grp-asistan" data-yalniz-premiere>
+      <div class="set-title">Suflo Asistan <span class="pro-inline">PRO</span></div>
+      <p class="hint">Ne yapmak istediğini yaz; Suflo kendi araçlarıyla yapar. Sessizlik kesme ve hız rampası gibi yıkıcı adımlar önce onayını ister.</p>
+      <p class="hint asistan-gizlilik" id="asistan-gizlilik">Yalnız metin gider: ses ve görüntü bilgisayarından çıkmaz.</p>
+      <div class="asistan-saglayici-yok" id="asistan-saglayici-yok" hidden>
+        <p class="hint">Asistan için bir yapay zekâ sağlayıcısı seç: Groq ve Gemini ücretsiz anahtarla çalışır, Ollama tamamen bu bilgisayarda.</p>
+        <button id="asistan-ayar" class="btn" type="button">Ayarlar › Yapay zekâ'yı aç</button>
+      </div>
+      <div class="asistan-log" id="asistan-log" role="log" aria-live="polite" aria-label="Suflo Asistan sohbeti" tabindex="0" hidden></div>
+      <div id="asistan-giris">
+        <div class="asistan-ornekler" id="asistan-ornekler" aria-label="Örnek istekler">
+          <button type="button" class="asistan-cip">Seçili klibe Türkçe altyazı oluştur</button>
+          <button type="button" class="asistan-cip">Sessizlikleri bul ve kopya sekansta kes</button>
+          <button type="button" class="asistan-cip">Altyazıdan YouTube bölüm marker'ları ekle</button>
+          <button type="button" class="asistan-cip">Altyazıyı Vurucu görünümüyle timeline'a ekle</button>
+        </div>
+        <textarea id="asistan-girdi" class="asistan-girdi" rows="2" maxlength="2000" placeholder="Ne yapayım? (Enter gönderir, Shift+Enter yeni satır)" aria-label="Asistana yaz"></textarea>
+        <div class="asistan-dugmeler">
+          <button id="asistan-gonder" class="btn primary" type="button">Gönder</button>
+          <button id="asistan-durdur" class="btn" type="button" hidden>Durdur</button>
+          <button id="asistan-temizle" class="btn tiny" type="button">Sohbeti temizle</button>
+        </div>
+        <div id="asistan-durum" class="inline-status" aria-live="polite"></div>
+        <p class="hint asistan-not">Sohbet yalnız bu oturumda tutulur, diske yazılmaz. Ücretsiz sağlayıcıların dakikalık sınırı var: sınıra takılırsan biraz bekleyip yeniden dene.</p>
+      </div>
+    </div>
     <!-- Yapay zekâ köprüsü (MCP, 3.4, varsayılan kapalı): js/otomasyon*.js, mcp/suflo-mcp.js -->
     <div class="set-group mcp-kart" id="grp-mcp">
       <div class="set-title">Yapay zekâ köprüsü (MCP) <span class="pro-inline">PRO</span> <span class="mcp-acik-rozet" id="mcp-acik-rozet" hidden>AÇIK</span></div>
@@ -2532,6 +2591,53 @@
         </div>
         <p class="hint">Suflo önce bilgisayarındaki motoru kullanır. Yalnız yerel motor açılamazsa ses, seçtiğin yedek sağlayıcıya gönderilir.</p>
       </details>
+    </div>
+
+    <!-- Metin modeli (js/ai-saglayici.js): çeviri, viral anlar, bölümler, B-roll, kanca. Motor › Bulut yedeği
+         (#set-provider) TRANSKRİPSİYON içindir ve ondan bağımsızdır; Otomatik onun bağlantısını kullanır. -->
+    <div class="set-group ai-saglayici" id="grp-ai">
+      <div class="set-title">Yapay zekâ (metin modeli)</div>
+      <p class="hint">Viral anlar, çeviri, bölümler, B-roll fikirleri ve kanca başlığı bu modeli kullanır. Yalnız metin (transkript) gönderilir; ses ve video asla gönderilmez.</p>
+      <div class="row">
+        <label for="set-ai-provider">Sağlayıcı</label>
+        <select id="set-ai-provider" class="grow">
+          <option value="auto">Otomatik: mevcut ayar</option>
+          <option value="groq">Groq (ücretsiz)</option>
+          <option value="gemini">Google Gemini (ücretsiz katman)</option>
+          <option value="openrouter">OpenRouter (ücretsiz modeller)</option>
+          <option value="ollama">Ollama (bilgisayarında, internetsiz)</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">Özel endpoint</option>
+        </select>
+      </div>
+      <div class="row" id="set-ai-key-row" hidden>
+        <label for="set-ai-key">API anahtarı</label>
+        <input id="set-ai-key" type="password" class="grow" placeholder="sağlayıcının API anahtarı" autocomplete="off">
+      </div>
+      <div class="row" id="set-ai-endpoint-row" hidden>
+        <label for="set-ai-endpoint">Endpoint</label>
+        <input id="set-ai-endpoint" type="text" class="grow" placeholder="http://localhost:1234/v1">
+      </div>
+      <div class="row">
+        <label for="set-ai-model">Model</label>
+        <select id="set-ai-model" class="grow" title="Otomatik: sağlayıcı modeli kaldırırsa Suflo listeden yenisini seçer">
+          <option value="">Otomatik (önerilen)</option>
+        </select>
+        <button id="set-ai-models" class="btn" type="button" title="Sağlayıcının model listesini getir">Modelleri getir</button>
+      </div>
+      <div class="row">
+        <label></label>
+        <button id="set-ai-test" class="btn" type="button" title="Küçük bir deneme isteği gönderir">Bağlantıyı sına</button>
+      </div>
+      <p id="set-ai-status" class="inline-status ai-durum" hidden></p>
+      <p class="hint" data-ai-ipucu="auto">Otomatik: Motor › Bulut yedeği'ndeki bağlantı ve anahtar kullanılır (anahtar varsa Groq, OpenAI seçiliyse OpenAI).</p>
+      <p class="hint" data-ai-ipucu="groq" hidden>Ücretsiz anahtar: console.groq.com/keys. Boş bırakırsan Bulut yedeği'nin anahtarı kullanılır.</p>
+      <p class="hint" data-ai-ipucu="gemini" hidden>Ücretsiz anahtar: aistudio.google.com. Ücretsiz katmanda Google, istemleri ürünlerini geliştirmek için kullanabilir.</p>
+      <p class="hint" data-ai-ipucu="openrouter" hidden>Anahtar: openrouter.ai/keys. Otomatik seçim yalnız ücretsiz (:free) modelleri kullanır.</p>
+      <p class="hint" data-ai-ipucu="ollama" hidden>Hiçbir şey bilgisayarından çıkmaz. Önce ollama.com'dan Ollama'yı kur ve bir model indir (ör. ollama pull llama3.2); anahtar gerekmez.</p>
+      <p class="hint" data-ai-ipucu="openai" hidden>Ücretli: kullanım OpenAI hesabına yansır. Boş bırakırsan Bulut yedeği'nin anahtarı kullanılır.</p>
+      <p class="hint" data-ai-ipucu="custom" hidden>OpenAI uyumlu herhangi bir sunucu (LM Studio, vLLM…): taban adresi yaz, ör. http://localhost:1234/v1. Anahtar gerekmiyorsa boş bırak.</p>
+      <p class="hint">Sağlayıcı bir modeli kaldırırsa Suflo listeden yeni bir metin modeli seçip hatırlar.</p>
     </div>
 
     <div class="set-group" id="grp-altyazi">
@@ -3066,6 +3172,7 @@
   <script src="js/filigran.js"></script>
   <script src="js/overlay-render.js"></script>
   <script src="js/kesim-esle.js"></script>
+  <script src="js/ai-saglayici.js"></script>
   <script src="js/captions.js"></script>
   <script src="js/emoji-picker.js"></script>
   <script src="js/textcut.js"></script>
@@ -3120,6 +3227,8 @@
   <script src="js/sfx.js"></script>
   <script src="js/motionbg.js"></script>
   <script src="js/emoji-assets.js"></script>
+  <script src="js/vfx-cekirdek.js"></script>
+  <script src="js/vfx.js"></script>
   <script src="js/library-health.js"></script>
   <script src="js/onboarding-steps.js"></script>
   <script src="js/onboarding.js"></script>
@@ -3127,6 +3236,8 @@
   <script src="js/otomasyon.js"></script>
   <script src="js/otomasyon-sunucu.js"></script>
   <script src="js/otomasyon-panel.js"></script>
+  <script src="js/asistan-cekirdek.js"></script>
+  <script src="js/asistan-panel.js"></script>
   <script src="js/ae-panel.js"></script>
   <script src="js/app.js"></script>
 </body>

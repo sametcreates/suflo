@@ -1044,7 +1044,7 @@ window.K = (function () {
 
   /* ---------------- Tanılama günlüğü ---------------- */
 
-  var VERSION = "3.6.0";  // NOT: build sirasinda tools/package.ps1 + kurucu-yap.ps1 bunu manifest'ten OTOMATIK senkronlar; elle bumplarken de guncel tut
+  var VERSION = "3.7.0";  // NOT: build sirasinda tools/package.ps1 + kurucu-yap.ps1 bunu manifest'ten OTOMATIK senkronlar; elle bumplarken de guncel tut
   // depo adresi sabit: guncelleme kontrolu ve sorun bildirimi bunu kullanir
   var REPO = "sametcreates/suflo";
   var logBuf = [];
@@ -1165,6 +1165,9 @@ window.K = (function () {
 
   function hataYardimi(e) {
     var m = String(e && e.message ? e.message : (e || ""));
+    // Metin modeli hataları (js/ai-saglayici.js) ne yapılacağını kendisi söyler: transkripsiyon
+    // motorunun "yerel motoru kur / Groq anahtarı" ipuçları yanlış yere yollardı
+    if (e && typeof e === "object" && e.aiHatasi) return m;
     // 3.4 adım 19: model indirilemediyse (ağ) çevrimdışı içe aktarma yolu da söylenir; başka
     // hatalarda (bulut API, motor arşivi) söylenmez. İleti/ipucu zaten içeriyorsa tekrarlanmaz.
     // İşaret: engine.js modelKur, hata.modelIceAktarOner
