@@ -2443,6 +2443,33 @@
   <!-- ================= AYARLAR ================= -->
   <!-- Yapay zekâ köprüsü (MCP): 3.4.2'den beri sol menüde kendi sekmesi (önceden Ayarlar içindeydi) -->
   <section id="tab-mcp" class="tabpane">
+    <!-- Suflo Asistan (3.7): yazarak kurgu, köprüyle aynı eylemler; js/asistan-cekirdek.js + js/asistan-panel.js -->
+    <div class="set-group asistan-kart" id="grp-asistan" data-yalniz-premiere>
+      <div class="set-title">Suflo Asistan <span class="pro-inline">PRO</span></div>
+      <p class="hint">Ne yapmak istediğini yaz; Suflo kendi araçlarıyla yapar. Sessizlik kesme ve hız rampası gibi yıkıcı adımlar önce onayını ister.</p>
+      <p class="hint asistan-gizlilik" id="asistan-gizlilik">Yalnız metin gider: ses ve görüntü bilgisayarından çıkmaz.</p>
+      <div class="asistan-saglayici-yok" id="asistan-saglayici-yok" hidden>
+        <p class="hint">Asistan için bir yapay zekâ sağlayıcısı seç: Groq ve Gemini ücretsiz anahtarla çalışır, Ollama tamamen bu bilgisayarda.</p>
+        <button id="asistan-ayar" class="btn" type="button">Ayarlar › Yapay zekâ'yı aç</button>
+      </div>
+      <div class="asistan-log" id="asistan-log" role="log" aria-live="polite" aria-label="Suflo Asistan sohbeti" tabindex="0" hidden></div>
+      <div id="asistan-giris">
+        <div class="asistan-ornekler" id="asistan-ornekler" aria-label="Örnek istekler">
+          <button type="button" class="asistan-cip">Seçili klibe Türkçe altyazı oluştur</button>
+          <button type="button" class="asistan-cip">Sessizlikleri bul ve kopya sekansta kes</button>
+          <button type="button" class="asistan-cip">Altyazıdan YouTube bölüm marker'ları ekle</button>
+          <button type="button" class="asistan-cip">Altyazıyı Vurucu görünümüyle timeline'a ekle</button>
+        </div>
+        <textarea id="asistan-girdi" class="asistan-girdi" rows="2" maxlength="2000" placeholder="Ne yapayım? (Enter gönderir, Shift+Enter yeni satır)" aria-label="Asistana yaz"></textarea>
+        <div class="asistan-dugmeler">
+          <button id="asistan-gonder" class="btn primary" type="button">Gönder</button>
+          <button id="asistan-durdur" class="btn" type="button" hidden>Durdur</button>
+          <button id="asistan-temizle" class="btn tiny" type="button">Sohbeti temizle</button>
+        </div>
+        <div id="asistan-durum" class="inline-status" aria-live="polite"></div>
+        <p class="hint asistan-not">Sohbet yalnız bu oturumda tutulur, diske yazılmaz. Ücretsiz sağlayıcıların dakikalık sınırı var: sınıra takılırsan biraz bekleyip yeniden dene.</p>
+      </div>
+    </div>
     <!-- Yapay zekâ köprüsü (MCP, 3.4, varsayılan kapalı): js/otomasyon*.js, mcp/suflo-mcp.js -->
     <div class="set-group mcp-kart" id="grp-mcp">
       <div class="set-title">Yapay zekâ köprüsü (MCP) <span class="pro-inline">PRO</span> <span class="mcp-acik-rozet" id="mcp-acik-rozet" hidden>AÇIK</span></div>
@@ -3209,6 +3236,8 @@
   <script src="js/otomasyon.js"></script>
   <script src="js/otomasyon-sunucu.js"></script>
   <script src="js/otomasyon-panel.js"></script>
+  <script src="js/asistan-cekirdek.js"></script>
+  <script src="js/asistan-panel.js"></script>
   <script src="js/ae-panel.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -140,6 +140,9 @@ function Test-Archive([string]$path, [string]$kind) {
             '(^|/)js/otomasyon-sunucu\.js$',
             '(^|/)js/otomasyon-panel\.js$',
             '(^|/)mcp/suflo-mcp\.js$',
+            # 3.7 Suflo Asistan: arac dongusu (saf) ve Yapay Zeka sekmesindeki kart
+            '(^|/)js/asistan-cekirdek\.js$',
+            '(^|/)js/asistan-panel\.js$',
             # 3.4 Otomatik Kesim canli esik: tepe zarfi / kesim haritasi (magiccut.js bunsuz eski akisa duser)
             '(^|/)js/sessizlik\.js$',
             # 3.4 adim 8: kesimden sonra altyazi (saf esleme modulu + kesim kartlarindaki eylem satiri)

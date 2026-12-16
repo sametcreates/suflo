@@ -336,8 +336,11 @@ async function main() {
   var eksik = idler.filter(function (id) { return id !== "zoom-status" && id !== "hiz-status" ? html.indexOf('id="' + id + '"') === -1 : html.indexOf('id="' + id + '"') === -1; });
   ok("Ayarlar kartının tüm öğeleri index.html'de", eksik.length === 0, eksik.join(","));
   ok("kart 'Deneysel' etiketi taşımaz, varsayılan kapalı (aç düğmesi)", /Yapay zekâ köprüsü \(MCP\) <span class="pro-inline">PRO<\/span>/.test(html) && !/mcp-deneysel|>Deneysel</.test(html) && />Köprüyü aç</.test(html) && /id="mcp-onay" checked/.test(html) && !/id="mcp-duzenleme" checked/.test(html));
-  ok("köprü kartı sol menüdeki Yapay Zekâ sekmesinde (Ayarlar'da değil); menüde PRO kilitli girdi var",
-    /<section id="tab-mcp" class="tabpane">\s*<!--[^>]*-->\s*<div class="set-group mcp-kart" id="grp-mcp">/.test(html) &&
+  // 3.7: sekmenin en üstünde Suflo Asistan kartı (js/asistan-panel.js), köprü kartı hemen altında
+  ok("köprü kartı sol menüdeki Yapay Zekâ sekmesinde (Ayarlar'da değil; üstünde yalnız Suflo Asistan kartı); menüde PRO kilitli girdi var",
+    /<section id="tab-mcp" class="tabpane">\s*<!--[^>]*-->\s*<div class="set-group asistan-kart" id="grp-asistan" data-yalniz-premiere>/.test(html) &&
+    /<\/div>\s*<!--[^>]*-->\s*<div class="set-group mcp-kart" id="grp-mcp">/.test(html) &&
+    html.indexOf('id="grp-asistan"') < html.indexOf('id="grp-mcp"') &&
     html.indexOf('id="grp-mcp"') < html.indexOf('id="tab-settings"') && /<button class="ky-oge" data-tab="mcp">[\s\S]{0,600}?data-kilit>PRO</.test(html));
   ok("sol menüde daralt / genişlet düğmesi; dar mod CSS'i ve tercihin saklanması",
     /<button type="button" class="ky-daralt" id="ky-daralt"[^>]*aria-expanded="true"/.test(html) && /\.yan-menu\.dar \.ky-metin/.test(oku("css/style.css")) &&

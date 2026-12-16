@@ -2317,6 +2317,8 @@ window.KApp = (function () {
     guvenli("Davet", function () { if (window.KDavet) KDavet.init(); });
     // Yapay zekâ köprüsü (MCP, 3.4): açılışta sunucu açılmaz, ağa/Premiere'e gidilmez
     guvenli("Yapay zekâ köprüsü", function () { if (window.KOtomasyon) KOtomasyon.init(); });
+    // Suflo Asistan (3.7): açılışta yapay zekâya / Premiere'e gidilmez; yalnız kart kurulur (AE'de gizli)
+    guvenli("Suflo Asistan", function () { if (window.KAsistan) KAsistan.init(); });
     guvenli("Pro-UI", reflectPro);
 
     if (el("update-indir")) el("update-indir").addEventListener("click", guncellemeyiIndir);
