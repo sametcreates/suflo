@@ -4434,6 +4434,81 @@
     "Yapay zekâ köprüsü (MCP): Claude gibi bir asistan Suflo işlerini senin yerine yapar": "AI bridge (MCP): an assistant such as Claude runs Suflo tasks for you"
   });
 
+  /* ================= Suflo Asistan (3.7; js/asistan-cekirdek.js, js/asistan-panel.js) ================= */
+  add({
+    "Suflo Asistan": "Suflo Assistant",
+    "Asistan": "Assistant",
+    "Suflo Asistan: yazarak kurgu": "Suflo Assistant: edit by typing",
+    "Ne yapmak istediğini yaz; Suflo kendi araçlarıyla yapar. Sessizlik kesme ve hız rampası gibi yıkıcı adımlar önce onayını ister.":
+      "Type what you want; Suflo does it with its own tools. Destructive steps such as cutting silences or a speed ramp ask for your approval first.",
+    "Yalnız metin gider: ses ve görüntü bilgisayarından çıkmaz.": "Only text is sent: audio and video never leave your computer.",
+    "Yalnız metin (isteğin, altyazı metni, klip ve sekans adları) seçtiğin sağlayıcıya gider; ses ve görüntü bilgisayarından çıkmaz. Sağlayıcı:":
+      "Only text (your request, caption text, clip and sequence names) goes to the provider you chose; audio and video never leave your computer. Provider:",
+    "Yapay zekâ bu bilgisayarda çalışıyor, hiçbir şey bilgisayarından çıkmaz. Model:": "The AI runs on this computer; nothing leaves your computer. Model:",
+    "Asistan için bir yapay zekâ sağlayıcısı seç: Groq ve Gemini ücretsiz anahtarla çalışır, Ollama tamamen bu bilgisayarda.":
+      "Choose an AI provider for the assistant: Groq and Gemini work with a free key, Ollama runs entirely on this computer.",
+    "Ayarlar › Yapay zekâ'yı aç": "Open Settings › AI",
+    "Suflo Asistan sohbeti": "Suflo Assistant chat",
+    "Örnek istekler": "Example requests",
+    "Seçili klibe Türkçe altyazı oluştur": "Generate Turkish captions for the selected clip",
+    "Sessizlikleri bul ve kopya sekansta kes": "Find silences and cut them on a sequence copy",
+    "Altyazıdan YouTube bölüm marker'ları ekle": "Add YouTube chapter markers from the captions",
+    "Altyazıyı Vurucu görünümüyle timeline'a ekle": "Add the captions to the timeline with the Vurucu look",
+    "Ne yapayım? (Enter gönderir, Shift+Enter yeni satır)": "What should I do? (Enter sends, Shift+Enter for a new line)",
+    "Asistana yaz": "Write to the assistant",
+    "Gönder": "Send",
+    "Sohbeti temizle": "Clear chat",
+    "Sohbet yalnız bu oturumda tutulur, diske yazılmaz. Ücretsiz sağlayıcıların dakikalık sınırı var: sınıra takılırsan biraz bekleyip yeniden dene.":
+      "The chat is kept only for this session and never written to disk. Free providers have per-minute limits: if you hit one, wait a little and try again.",
+    "Düşünüyor…": "Thinking…",
+    "Durduruluyor…": "Stopping…",
+    "Çalışıyor: {}": "Working: {}",
+    "Altyazı oluşturuluyor… {}": "Generating captions… {}",
+    "— onaylanmadı": "— not approved",
+    "— Pro gerekli": "— Pro needed",
+    "— durduruldu": "— stopped",
+    "— başka onay bekliyor": "— another approval is pending",
+    "— Premiere meşgul": "— Premiere busy",
+    "— geçersiz istek": "— invalid request",
+    "— bilinmeyen araç": "— unknown tool",
+    "— iptal edildi": "— cancelled",
+    "— zaman aşımı": "— timed out",
+    "— sınır": "— limit",
+    "— olmadı": "— failed",
+    "Durduruldu.": "Stopped.",
+    "Adım sınırına ulaşıldı (istek başına en çok {} model turu, {} araç çağrısı); iş yarım kalmış olabilir. İsteği daha küçük parçalara bölerek yeniden dene.":
+      "Step limit reached (at most {} model rounds and {} tool calls per request); the work may be incomplete. Split the request into smaller parts and try again.",
+    "Araç çağrısı sınırına ulaşıldı (istek başına en çok {}); iş yarım kalmış olabilir. İsteği daha küçük parçalara bölerek yeniden dene.":
+      "Tool call limit reached (at most {} per request); the work may be incomplete. Split the request into smaller parts and try again.",
+    "Seçili model araç çağırmayı (tool calling) desteklemiyor, bu yüzden Suflo Asistan onunla çalışamaz. Ayarlar › Yapay zekâ'dan araç çağırmayı destekleyen başka bir model seç (ör. Groq'ta llama-3.3-70b-versatile, Gemini'de gemini-2.5-flash, Ollama'da qwen3 ya da llama3.1).":
+      "The selected model does not support tool calling, so Suflo Assistant cannot work with it. In Settings › AI, pick another model that supports tool calling (e.g. llama-3.3-70b-versatile on Groq, gemini-2.5-flash on Gemini, qwen3 or llama3.1 on Ollama).",
+    "Yapay zekâ boş ya da okunamayan bir yanıt döndü; yeniden dene.": "The AI returned an empty or unreadable answer; try again.",
+    "Asistan kurulamadı.": "The assistant could not start.",
+    "Asistan durdu.": "The assistant stopped.",
+    "Boş istek.": "Empty request.",
+    "Suflo Asistan yanıt verdi": "Suflo Assistant replied",
+    "Asistana dön": "Back to the assistant",
+    "Suflo Asistan onay bekliyor: {}": "Suflo Assistant is waiting for approval: {}",
+    "Görünümleri listele": "List looks",
+    "Görünüm seç": "Select look",
+    "Görünüm seç: {}": "Select look: {}",
+    "Stilli altyazı ekle": "Add styled captions",
+    "Sekme aç": "Open tab",
+    "Sekme aç: {}": "Open tab: {}",
+    "Hiçbir araç çalışmadı.": "No tool ran.",
+    "Altyazı oluşturma Altyazı sekmesinde sürüyor; durdurmak için oradaki İptal'i kullan.": "Caption generation keeps running in the Captions tab; use Cancel there to stop it.",
+    "Yapılanlar: {}.": "Done: {}.",
+    "Yapay zekâ hata verdi.": "The AI returned an error.",
+    "onaylanmadı": "not approved",
+    "Pro gerekli": "Pro needed",
+    "başka onay bekliyor": "another approval is pending",
+    "Premiere meşgul": "Premiere busy",
+    "geçersiz istek": "invalid request",
+    "bilinmeyen araç": "unknown tool",
+    "sınır": "limit",
+    "olmadı": "failed"
+  });
+
   /* ================= After Effects (experimental; js/ae-panel.js, js/ae-plan.js, jsx/host-ae.jsx) ================= */
   add({
     "After Effects (deneysel)": "After Effects (experimental)",

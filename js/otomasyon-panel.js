@@ -25,7 +25,7 @@ window.KOtomasyon = (function () {
   var etkinlik = [];
   var isler = O ? O.isTablosu() : null;
   var izin = { duzenleme: false, onay: true };   // bellekte: her açılışta güvenli varsayılan
-  var bekleyenOnay = null;                         // { coz, saat }
+  var bekleyenOnay = null;                         // { coz, kaynak: "kopru" | "asistan" }
   var mesgul = false;
   var temaslar = {};                               // istemci nabızları: { desktop|code|diger: { son, veda } }
   var istemciSaati = null;
@@ -163,6 +163,46 @@ window.KOtomasyon = (function () {
       if (!window.KEgri || !window.KEgri.uygula) return { ok: false, hata: "yok", mesaj: "Curves unavailable." };
       return sonucla(await window.KEgri.uygula(), "egri-status");
     },
+    // 3.7 Suflo Asistan: Altyazı Efektleri görünümleri. Yeni koleksiyonun kategorisi kullanıcıya "Yeni" görünür (kimliği "yeni")
+    suflo_gorunumler: function () {
+      var AE = window.SufloAltyaziEfekt;
+      if (!AE || !AE.GORUNUMLER) return { ok: false, hata: "yok", mesaj: "Caption Effects unavailable." };
+      var katAd = {};
+      (AE.KATEGORILER || []).forEach(function (k) { katAd[k.id] = k.ad; });
+      function kat(g) { return g.koleksiyon === "autocaptions" || g.kategori === "autocaptions" ? "yeni" : String(g.kategori || ""); }
+      return {
+        ok: true,
+        kategoriler: (AE.KATEGORILER || []).map(function (k) { return { id: k.id === "autocaptions" ? "yeni" : k.id, ad: k.id === "autocaptions" ? "Yeni" : k.ad }; }),
+        gorunumler: AE.GORUNUMLER.map(function (g) {
+          var k = kat(g);
+          return { id: g.id, ad: String(g.ad || ""), kategori: k, kategori_adi: k === "yeni" ? "Yeni" : (katAd[k] || k), yalniz_pro: g.koleksiyon === "autocaptions" };
+        })
+      };
+    },
+    // Görünüm çipine tıklamakla aynı yol (captions.js gorunumUygula: kontroller, önizleme, tercih)
+    suflo_gorunum_sec: function (a) {
+      var AE = window.SufloAltyaziEfekt, C = window.KCaptions;
+      if (!AE || !C || !C.gorunumUygula) return { ok: false, hata: "yok", mesaj: "Caption Effects unavailable." };
+      var g = AE.gorunum(a.id);
+      if (!g) return { ok: false, hata: "bilinmeyen_gorunum", mesaj: "Unknown look id. Call suflo_gorunumler for the list." };
+      if (!C.gorunumUygula(g.id)) return { ok: false, hata: "uygulanamadi", mesaj: "The look could not be selected." };
+      return { ok: true, id: g.id, ad: String(g.ad || ""), yalniz_pro: g.koleksiyon === "autocaptions" };
+    },
+    suflo_stilli_altyazi_ekle: function () {
+      if (!window.KCaptions || !window.KCaptions.mcpStilliEkle) return { ok: false, hata: "yok", mesaj: "Captions module unavailable." };
+      return window.KCaptions.mcpStilliEkle();
+    },
+    // Sol menü girdisine tıklamakla aynı (Yazı sekmesinin kategorisi dahil); After Effects'te gizli sekme açılmaz
+    suflo_sekme_ac: function (a) {
+      if (O.SEKMELER.indexOf(a.sekme) === -1) return { ok: false, hata: "gecersiz", mesaj: "Unknown tab." };
+      var b = null;
+      try { b = document.querySelector('.yan-menu .ky-oge[data-tab="' + a.sekme + '"]'); } catch (e) { b = null; }
+      var pane = el("tab-" + a.sekme);
+      if (!pane || (pane.hasAttribute && pane.hasAttribute("data-ae-gizli"))) return { ok: false, hata: "sekme_yok", mesaj: "This tab is not available here." };
+      if (b && typeof b.click === "function") b.click();
+      else if (window.KApp && KApp.goster) KApp.goster(a.sekme);
+      return { ok: true, sekme: a.sekme };
+    },
     suflo_sessizlik_kes: function () { return window.KCut.mcpKes(); },
     suflo_metinden_kes: function () { return window.KTextCut.mcpKes(); },
     suflo_hiz_rampasi: async function () {
@@ -194,7 +234,8 @@ window.KOtomasyon = (function () {
 
   var ONAY_KILIDI = 800;   // kart belirdiği anda o noktaya düşen tık "Onayla" sayılmasın
 
-  function onayIste(ad, args, ozet, sure) {
+  // kaynak: "asistan" = paneldeki Suflo Asistan (bildirim metni ona göre); yoksa köprü
+  function onayIste(ad, args, ozet, sure, kaynak) {
     return new Promise(function (resolve) {
       var kart = el("mcp-onay-kart");
       if (!kart) { resolve(false); return; }
@@ -227,11 +268,12 @@ window.KOtomasyon = (function () {
         if (bildirim) { try { bildirim.remove(); } catch (e3) {} bildirim = null; }
         resolve(v === true);
       }
-      bekleyenOnay = { coz: coz };
+      bekleyenOnay = { coz: coz, kaynak: kaynak === "asistan" ? "asistan" : "kopru" };
       sayac();
       kartiGoster();
       // Kullanıcı kartı görmeden başka sekmeye geçerse: bildirim süre boyunca kalır, düğmesi karta götürür
-      toast("Yapay zekâ köprüsü onay bekliyor: " + ozet, "warn", sure, { metin: "Onay kartını göster", fn: kartiGoster });
+      var bildirimMetni = kaynak === "asistan" ? "Suflo Asistan onay bekliyor: " + ozet : "Yapay zekâ köprüsü onay bekliyor: " + ozet;
+      toast(bildirimMetni, "warn", sure, { metin: "Onay kartını göster", fn: kartiGoster });
       try {
         var kutu = el("toasts");
         bildirim = kutu && kutu.lastElementChild ? kutu.lastElementChild : null;
@@ -265,6 +307,13 @@ window.KOtomasyon = (function () {
       s.className = k.sonuc === "ok" ? "mcp-ok" : "mcp-hata";
       s.textContent = k.sonuc === "ok" ? "✓" : "✕ " + k.kod;
       li.appendChild(zaman); li.appendChild(ad); li.appendChild(s);
+      // 3.7: Suflo Asistan'ın çağrıları ayrı etiketle (köprü çağrıları etiketsiz)
+      if (k.istemci) {
+        var ist = document.createElement("span");
+        ist.className = "dim mcp-istemci-etiket";
+        ist.textContent = k.istemci;
+        li.appendChild(ist);
+      }
       ul.appendChild(li);
     });
   }
@@ -324,25 +373,32 @@ window.KOtomasyon = (function () {
     istemciCiz();
   }
 
+  // Premiere / altyazı motoru meşgul mü (köprü ve Suflo Asistan aynı denetimi kullanır)
+  function mesgulMu() {
+    return !!((K.hostMesgul && K.hostMesgul()) || (window.KCaptions && window.KCaptions.mesgulMu && window.KCaptions.mesgulMu()));
+  }
+
+  // Etkileşimsiz Pro denetimi (köprü ve asistan): { ok, deneme }
+  function proIzin(f) {
+    if (typeof Pro === "undefined" || !Pro.izinVar) return { ok: true, deneme: false };
+    return Pro.izinVar(f);
+  }
+
   function sunucuKur() {
     return S.olustur({
       otomasyon: O,
       dosya: baglantiDosyasi(),
       yurut: yurut,
-      mesgulMu: function () {
-        return (K.hostMesgul && K.hostMesgul()) || !!(window.KCaptions && window.KCaptions.mesgulMu && window.KCaptions.mesgulMu());
-      },
+      mesgulMu: mesgulMu,
       izinler: function () { return { duzenleme: izin.duzenleme, onay: izin.onay }; },
       onayIste: onayIste,
-      proIzin: function (f) {
-        if (typeof Pro === "undefined" || !Pro.izinVar) return { ok: true, deneme: false };
-        return Pro.izinVar(f);
-      },
+      onayMesgul: function () { return !!bekleyenOnay; },
+      proIzin: proIzin,
       kayit: kaydet,
       temas: temasAl,
       gunluk: function (m) { try { K.log(m); } catch (e) {} },
       onKapandi: function (neden) {
-        if (bekleyenOnay) bekleyenOnay.coz(false);
+        if (bekleyenOnay && bekleyenOnay.kaynak === "kopru") bekleyenOnay.coz(false);
         if (neden === "bosta") { durum("30 dakika çağrı gelmedi: köprü kapandı.", "warn"); toast("Yapay zekâ köprüsü kapandı (30 dakika boşta)", "warn"); }
         if (neden === "pro") { durum("Pro lisansı artık etkin değil: köprü kapandı.", "warn"); toast("Yapay zekâ köprüsü kapandı: Pro lisansı etkin değil", "warn"); }
         arayuz();
@@ -397,7 +453,7 @@ window.KOtomasyon = (function () {
 
   function kapat() {
     if (sunucu) sunucu.durdur("kapat");
-    if (bekleyenOnay) bekleyenOnay.coz(false);
+    if (bekleyenOnay && bekleyenOnay.kaynak === "kopru") bekleyenOnay.coz(false);
     durum("Köprü kapalı.");
     arayuz();
   }
@@ -465,8 +521,9 @@ window.KOtomasyon = (function () {
       d.checked = false;
       d.addEventListener("change", function () {
         izin.duzenleme = !!d.checked;
-        // izin kapandı: bekleyen yıkıcı eylemin kartı açık kalmasın (sunucu isteğe 403 izin_yok döner)
-        if (!izin.duzenleme && bekleyenOnay) bekleyenOnay.coz(false);
+        // izin kapandı: köprünün bekleyen yıkıcı eylem kartı açık kalmasın (sunucu isteğe 403 izin_yok döner);
+        // Suflo Asistan'ın kartı bu izne bağlı değil (kullanıcı isteği panelde kendisi yazdı)
+        if (!izin.duzenleme && bekleyenOnay && bekleyenOnay.kaynak === "kopru") bekleyenOnay.coz(false);
       });
     }
     if (o) { o.checked = true; o.addEventListener("change", function () { izin.onay = !!o.checked; }); }
@@ -496,6 +553,20 @@ window.KOtomasyon = (function () {
   return {
     init: init,
     acikMi: function () { return !!(sunucu && sunucu.acikMi()); },
+    /*
+     * 3.7 Suflo Asistan (js/asistan-panel.js) için küçük, açık API: köprüyle AYNI yürütücüler, onay kartı, etkinlik
+     * listesi, iş tablosu, meşgul ve Pro denetimi. YURUT kopyalanmaz; köprünün izin anahtarları (Düzenlemeye izin ver,
+     * Yıkıcı eylemlerde onay iste) buraya girmez: asistan yıkıcı eylemde kartı HER ZAMAN açar.
+     */
+    yurut: yurut,
+    onayIste: function (ad, args, ozet, sure) { return onayIste(ad, args, ozet, sure, "asistan"); },
+    onayBekliyorMu: function () { return !!bekleyenOnay; },
+    // yalnız kendi açtığı kart için (Durdur): bekleyen kart "Reddet" sayılır
+    onayKapat: function () { if (bekleyenOnay && bekleyenOnay.kaynak === "asistan") bekleyenOnay.coz(false); },
+    kaydet: kaydet,
+    isDurumu: function (id) { return isler ? isler.oku(id) : null; },
+    mesgulMu: mesgulMu,
+    proIzin: proIzin,
     // testler
     _yurut: yurut,
     _YURUT: YURUT,

@@ -76,6 +76,8 @@
     var mesgulMu = s.mesgulMu || function () { return false; };
     var izinler = s.izinler || function () { return { duzenleme: false, onay: true }; };
     var onayIste = s.onayIste || function () { return Promise.resolve(false); };
+    // 3.7: paneldeki onay kartı başka bir sahipte mi (Suflo Asistan'ın kartı): o da "aynı anda tek kart" sayılır
+    var onayMesgul = s.onayMesgul || function () { return false; };
     var proIzin = s.proIzin || function () { return { ok: false, deneme: false }; };
     var kayit = s.kayit || function () {};
     var log = s.gunluk || function () {};
@@ -337,7 +339,9 @@
       var onayGerek = e.sinif === "yikici" && iz.onay !== false;
       // Panelde aynı anda tek onay kartı: bekleyen kart başka bir eylemle DEĞİŞTİRİLMEZ (kullanıcının
       // A için bastığı Onayla B'yi onaylamasın), yeni yıkıcı istek hemen 409 alır
-      if (onayGerek && onaySahibi) {
+      var kartDolu = false;
+      try { kartDolu = !!onayMesgul(); } catch (eM) { kartDolu = false; }
+      if (onayGerek && (onaySahibi || kartDolu)) {
         logla("hata", "onay_bekliyor");
         red(res, 409, "onay_bekliyor", "Another destructive action is already waiting for the user's confirmation in Suflo. Wait for that answer, then call again.");
         return;

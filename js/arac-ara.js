@@ -145,6 +145,9 @@
     { id: "kaynak-sina", ad: "Model kaynaklarını sına", tab: "settings", hedef: ["set-doctor-kaynak"],
       anahtar: "doctor huggingface hf mirror ag baglanti vekil proxy network test model sources" },
     // 3.4 adım 22: köprüyü açmak Pro ('mcp', deneme hakkı yok); her eylem ayrıca kendi aracının kapısından geçer
+    // 3.7 Suflo Asistan: Yapay Zekâ sekmesinin üstündeki kart (Pro 'asistan', 3 deneme); AI sağlayıcı yoksa ayar düğmesi
+    { id: "asistan", ad: "Suflo Asistan", tab: "mcp", hedef: ["asistan-girdi", "asistan-ayar", "grp-asistan"], pro: "asistan",
+      anahtar: "asistan sohbet yazarak kurgu komut istek chat assistant prompt type to edit" },
     { id: "ayar-mcp", ad: "Yapay zekâ köprüsü (MCP) › Köprüyü aç", tab: "mcp", hedef: ["mcp-ac", "grp-mcp"], pro: "mcp",
       anahtar: "mcp claude asistan otomasyon yapay zeka ai assistant automation bridge" },
     { id: "sorun-bildir", ad: "Sorun bildir", tab: "settings", hedef: ["set-report"], anahtar: "destek gunluk hata support log bug" },

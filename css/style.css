@@ -4578,6 +4578,35 @@ button.ia-adim-bas:focus-visible { outline: 2px solid var(--accent); outline-off
 .mcp-etkinlik li > * { margin-right: 8px; min-width: 0; overflow-wrap: break-word; word-break: break-word; }
 .mcp-etkinlik li .mcp-ok { color: #3ad07a; }
 .mcp-etkinlik li .mcp-hata { color: #ff7a7a; }
+.mcp-etkinlik li .mcp-istemci-etiket { margin-left: auto; margin-right: 0; font-size: 10px; }
+
+/* Suflo Asistan (3.7, js/asistan-panel.js): Yapay Zekâ sekmesinin üstünde. CEF 74: flex gap, overflow-wrap:anywhere ve
+   :focus-visible yok; aralıklar margin ile. 320 px dar panelde taşmaz (box-sizing, min-width: 0, kırılan uzun sözcükler). */
+.asistan-kart .asistan-gizlilik { margin-top: 0; }
+.asistan-kart .asistan-gizlilik b { font-weight: 600; overflow-wrap: break-word; word-break: break-word; }
+.asistan-saglayici-yok { margin: 6px 0; padding: 8px 10px; border: 1px dashed rgba(255, 255, 255, .18); border-radius: 8px; }
+.asistan-saglayici-yok .hint { margin: 0 0 6px; }
+.asistan-log { max-height: 280px; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 8px 0; padding: 6px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 8px; background: rgba(0, 0, 0, .16); font-size: 12px; box-sizing: border-box; }
+.asistan-log:focus { outline: 1px solid var(--accent-lite, #8fb4ff); outline-offset: 1px; }
+.asistan-balon { margin: 4px 0; padding: 6px 9px; border-radius: 9px; max-width: 92%; white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word; box-sizing: border-box; }
+.asistan-kullanici { margin-left: auto; background: rgba(108, 140, 255, .22); }
+.asistan-yanit { margin-right: auto; background: rgba(255, 255, 255, .06); }
+.asistan-adim { margin: 2px 0 2px 4px; font-size: 11px; overflow-wrap: break-word; word-break: break-word; }
+.asistan-adim-ikon { display: inline-block; width: 14px; font-weight: 700; }
+.asistan-adim .dim { margin-left: 4px; }
+.asistan-adim-ok .asistan-adim-ikon { color: #3ad07a; }
+.asistan-adim-hata .asistan-adim-ikon { color: #ff7a7a; }
+.asistan-not-satir { margin: 4px 0; padding: 4px 8px; border-left: 2px solid #f5b83d; font-size: 11.5px; overflow-wrap: break-word; word-break: break-word; }
+.asistan-not-satir.bad { border-left-color: #ff7a7a; }
+.asistan-ornekler { display: flex; flex-wrap: wrap; margin: 4px 0 4px; }
+.asistan-cip { margin: 0 6px 6px 0; padding: 4px 9px; max-width: 100%; border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 11px; text-align: left; cursor: pointer; white-space: normal; overflow-wrap: break-word; word-break: break-word; box-sizing: border-box; }
+.asistan-cip:hover, .asistan-cip:focus { border-color: var(--accent-lite, #8fb4ff); outline: none; }
+.asistan-cip:disabled { opacity: .5; cursor: default; }
+.asistan-girdi { display: block; width: 100%; min-height: 44px; max-height: 160px; resize: vertical; box-sizing: border-box; font: inherit; font-size: 12px; }
+.asistan-dugmeler { display: flex; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.asistan-dugmeler > .btn { margin: 0 6px 6px 0; }
+.asistan-dugmeler > #asistan-temizle { margin-left: auto; margin-right: 0; }
+.asistan-kart .asistan-not { margin-top: 2px; }
 /* ---------- Araç ara (Ctrl+K / ⌘K) — 3.4 adım 20 ----------
    CEF 74 (Premiere 14.4): flex gap, overflow-wrap:anywhere, min()/max() ve yedeksiz inset yok; aralıklar margin ile.
    #arac-ara-ac üst çubukta; #arac-ara pencere, satırlar js/app.js'te çizilir. */

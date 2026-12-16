@@ -9,12 +9,14 @@ function js(x) { return JSON.stringify(x); }
 
 /* ---------------- v1 izin listesi ve sınıflar ---------------- */
 var BEKLENEN = {
-  oku: ["suflo_baglam", "suflo_izler", "suflo_secim", "suflo_altyazi_oku", "suflo_is_durumu", "suflo_doktor"],
-  yaz: ["suflo_oynatma_kafasi", "suflo_marker_ekle", "suflo_altyazi_olustur", "suflo_altyazi_kanala", "suflo_altyazi_disari", "suflo_sessizlik_analiz", "suflo_zoom", "suflo_egri_uygula"],
+  // 3.7 Suflo Asistan: görünüm listesi / seçimi, stilli altyazı katmanı, sekme aç (köprüde de aynı liste)
+  oku: ["suflo_baglam", "suflo_izler", "suflo_secim", "suflo_altyazi_oku", "suflo_is_durumu", "suflo_doktor", "suflo_gorunumler"],
+  yaz: ["suflo_oynatma_kafasi", "suflo_marker_ekle", "suflo_altyazi_olustur", "suflo_altyazi_kanala", "suflo_altyazi_disari", "suflo_sessizlik_analiz", "suflo_zoom", "suflo_egri_uygula",
+    "suflo_gorunum_sec", "suflo_stilli_altyazi_ekle", "suflo_sekme_ac"],
   yikici: ["suflo_sessizlik_kes", "suflo_metinden_kes", "suflo_hiz_rampasi"]
 };
 var hepsi = [].concat(BEKLENEN.oku, BEKLENEN.yaz, BEKLENEN.yikici);
-ok("izin listesi tam olarak v1 eylemleri (3.4 adım 10 eğri pişirme dahil)", js(O.adlar().slice().sort()) === js(hepsi.slice().sort()), js(O.adlar()));
+ok("izin listesi tam olarak v1 eylemleri (3.4 adım 10 eğri pişirme, 3.7 asistanın 4 eylemi dahil; 21 eylem)", O.adlar().length === 21 && js(O.adlar().slice().sort()) === js(hepsi.slice().sort()), js(O.adlar()));
 Object.keys(BEKLENEN).forEach(function (sinif) {
   ok("sınıf " + sinif + ": doğru atanmış", BEKLENEN[sinif].every(function (a) { return O.eylem(a).sinif === sinif; }));
 });
@@ -29,6 +31,25 @@ var D = require(path.join(__dirname, "..", "js", "deneme.js"));
 ok("Pro eylemlerinin anahtarları aracın kendi deneme listesinde (aynı kapı)", O.EYLEMLER.every(function (e) { return !e.pro || D.listede(e.pro); }));
 // Kurucu kademesi: köprüyü açmak yalnız Pro, köprünün kendi deneme hakkı yok (inceleme bulgusu)
 ok("köprünün kendi anahtarı 'mcp' deneme listesinde YOK", !D.listede("mcp") && D.kalan(D.bos(), "mcp") === 0 && !Object.prototype.hasOwnProperty.call(D.AD, "mcp"));
+
+/* ---------------- 3.7: Suflo Asistan eylemleri ---------------- */
+ok("3.7 Pro: stilli altyazı katmanı Altyazı Efektleri'nin kapısını ('overlay') kullanır; görünüm, liste, sekme ücretsiz",
+  O.eylem("suflo_stilli_altyazi_ekle").pro === "overlay" && O.eylem("suflo_gorunum_sec").pro === null && O.eylem("suflo_gorunumler").pro === null && O.eylem("suflo_sekme_ac").pro === null);
+ok("3.7 suflo_gorunum_sec: id gerekli, en çok 40, yalnız [a-z0-9-]", O.dogrula("suflo_gorunum_sec", { id: "ac-azul" }).ok && !O.dogrula("suflo_gorunum_sec", {}).ok &&
+  !O.dogrula("suflo_gorunum_sec", { id: "Ac Azul" }).ok && !O.dogrula("suflo_gorunum_sec", { id: "../x" }).ok && !O.dogrula("suflo_gorunum_sec", { id: new Array(42).join("a") }).ok &&
+  !O.dogrula("suflo_gorunum_sec", { id: "temiz", baska: 1 }).ok);
+var htmlSekme = require("fs").readFileSync(path.join(__dirname, "..", "index.html"), "utf8").match(/data-tab="[a-z-]+"/g).map(function (x) { return x.slice(10, -1); })
+  .filter(function (v, i, a) { return a.indexOf(v) === i; });
+ok("3.7 suflo_sekme_ac: enum = index.html'deki sol menü sekmeleri, Ayarlar hariç (ayar / lisans / anahtar dışarıda)",
+  js(O.SEKMELER.slice().sort()) === js(htmlSekme.filter(function (t) { return t !== "settings"; }).sort()) && O.SEKMELER.indexOf("settings") === -1 &&
+  !O.dogrula("suflo_sekme_ac", { sekme: "settings" }).ok && O.dogrula("suflo_sekme_ac", { sekme: "cut" }).ok, js([O.SEKMELER, htmlSekme]));
+ok("3.7 stilli altyazı ve görünüm listesi argümansız; bilinmeyen anahtar reddedilir", O.dogrula("suflo_stilli_altyazi_ekle", {}).ok && !O.dogrula("suflo_stilli_altyazi_ekle", { path: "/x" }).ok &&
+  O.dogrula("suflo_gorunumler").ok);
+ok("3.7 açıklamalar ve sekme şeması koleksiyonun adını (AutoCaptions) hiç anmaz", !/auto ?captions/i.test(js(O.araclar())));
+ok("3.7 onay / etkinlik özeti", O.ozet("suflo_gorunum_sec", { id: "vurucu" }) === "Görünüm seç: vurucu" && O.ozet("suflo_sekme_ac", { sekme: "hiz" }) === "Sekme aç: hiz" &&
+  O.trAd("suflo_stilli_altyazi_ekle") === "Stilli altyazı ekle" && O.trAd("suflo_gorunumler") === "Görünümleri listele");
+var et2 = O.etkinlikEkle([], { zaman: 1, ad: "suflo_baglam", sonuc: "ok", istemci: "Asistan<b>" });
+ok("3.7 etkinlik satırı çağıranın kısa etiketini taşır (yalnız harf / rakam / boşluk)", et2[0].istemci === "Asistanb" && O.etkinlikEkle([], { ad: "x", sonuc: "ok" })[0].istemci === "");
 
 /* ---------------- dallar birleşince: eğri pişirme eylemi unutulmasın ---------------- */
 // Plan adım 22 v1 izin listesindeki suflo_egri_uygula (adım 10, js/egri.js) yerel-34-egri birleşirken eklendi (kurucu

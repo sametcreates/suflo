@@ -9,6 +9,8 @@
  * onların hakkı her zaman 0 (köprünün eylemleri ise kendi araçlarının haklarını kullanır).
  * Sahne algılama (3.4.x) kendi 'sahne' anahtarıyla listede: eskiden 'cut' kapısını denemesiz
  * kullanıyordu, Otomatik kesim denemeliyken sahne algılama hiç denenemiyordu.
+ * Suflo Asistan (3.7, 'asistan'): hak yalnız en az bir yazma / yıkıcı eylem başarıyla bittiyse düşer; içerideki
+ * Pro araçlar kendi haklarını kullanır.
  *
  * Durum: { v: 1, kullanilan: { cut: 1, zoom: 3, … } } — harcanan hak sayısı tutulur,
  * böylece iki depo (dosya + localStorage) birleşirken büyük olan kazanır ve bir deponun
@@ -27,7 +29,7 @@
 
   var HAK = 3;
   var SURUM = 1;
-  var OZELLIKLER = ["cut", "textcut", "highlights", "zoom", "transitions", "audioclean", "overlay", "translate", "beat", "speedramp", "offlineTranslate", "youtube", "curves", "sahne"];
+  var OZELLIKLER = ["cut", "textcut", "highlights", "zoom", "transitions", "audioclean", "overlay", "translate", "beat", "speedramp", "offlineTranslate", "youtube", "curves", "sahne", "asistan"];
   // Ayarlar'daki liste ve bildirimler için kısa adlar
   var AD = {
     cut: "Otomatik kesim",
@@ -43,7 +45,8 @@
     offlineTranslate: "Çevrimdışı İngilizce çeviri",
     youtube: "YouTube indirici",
     curves: "Eğri (yumuşatma ve varışta yaylanma)",
-    sahne: "Sahne algılama"
+    sahne: "Sahne algılama",
+    asistan: "Suflo Asistan"
   };
   var ANAHTAR = /^[A-Za-z]{1,32}$/;   // "__proto__" gibi anahtarlar geçersiz sayılır
   var UST_SINIR = 1000;               // makul olmayan sayılar (elle düzenleme) geçersiz

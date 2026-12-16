@@ -7,18 +7,19 @@ function ok(ad, k, ek) { toplam++; if (k) gecen++; console.log((k ? "PASS " : "F
 // 3.2 adım 5: çevrimdışı İngilizce çeviri (offlineTranslate) 11. araç; 3.3: YouTube indirici (youtube) 12. araç;
 // 3.4 adım 10: Eğri (curves; düzenleyici ücretsiz, anahtar karelere uygulamak denemeli) 13. araç
 // 3.4 yapay zekâ köprüsü (mcp): açmak yalnız Pro (kurucu kademesi), deneme listesinde YOK
-var LISTE = ["cut", "textcut", "highlights", "zoom", "transitions", "audioclean", "overlay", "translate", "beat", "speedramp", "offlineTranslate", "youtube", "curves", "sahne"];
+// 3.7 Suflo Asistan (asistan) 15. araç: hak yalnız başarılı bir yazma / yıkıcı eylemle biten istekte düşer
+var LISTE = ["cut", "textcut", "highlights", "zoom", "transitions", "audioclean", "overlay", "translate", "beat", "speedramp", "offlineTranslate", "youtube", "curves", "sahne", "asistan"];
 var KILITLI = ["mcp", "mogrt", "sfx", "motionbg", "presets", "propack", "captionStyles", "batch", "assexport", "shortsPaket", "multicam", "broll", "glossary", "pro", "", "__proto__", "toString"];
 
 /* ---------------- temel ---------------- */
-ok("HAK = 3, 14 özellik (spec sırası; 3.4.x: sahne)", D.HAK === 3 && JSON.stringify(D.OZELLIKLER) === JSON.stringify(LISTE), JSON.stringify(D.OZELLIKLER));
+ok("HAK = 3, 15 özellik (spec sırası; 3.4.x: sahne, 3.7: asistan)", D.HAK === 3 && JSON.stringify(D.OZELLIKLER) === JSON.stringify(LISTE), JSON.stringify(D.OZELLIKLER));
 var b = D.bos();
 ok("bos() geçerli", D.gecerliMi(b));
 ok("listedeki her özellik 3 hakla başlar", LISTE.every(function (f) { return D.kalan(b, f) === 3; }));
 ok("liste dışı özellikler ve içerik kütüphaneleri 0", KILITLI.every(function (f) { return D.kalan(b, f) === 0; }), KILITLI.filter(function (f) { return D.kalan(b, f) !== 0; }).join(","));
 ok("her özelliğin kısa adı var", LISTE.every(function (f) { return typeof D.AD[f] === "string" && D.AD[f].length > 2; }));
 D.OZELLIKLER.push("mogrt");
-ok("dışa verilen liste kopya: değiştirmek kilidi açmaz", D.kalan(D.bos(), "mogrt") === 0 && D.OZELLIKLER.length === 15);
+ok("dışa verilen liste kopya: değiştirmek kilidi açmaz", D.kalan(D.bos(), "mogrt") === 0 && D.OZELLIKLER.length === 16);
 
 /* ---------------- harca ---------------- */
 var s0 = D.bos();
@@ -59,7 +60,7 @@ ok("tükenmiş: her özellik 0", LISTE.every(function (f) { return D.kalan(D.tuk
 
 /* ---------------- ozet + mesaj ---------------- */
 var oz = D.ozet({ v: 1, kullanilan: { cut: 1, overlay: 3 } });
-ok("ozet: 14 satır, kalan ve toplam", oz.ozellikler.length === 14 && oz.hak === 3 && oz.toplamKalan === 42 - 4 &&
+ok("ozet: 15 satır, kalan ve toplam", oz.ozellikler.length === 15 && oz.hak === 3 && oz.toplamKalan === 45 - 4 &&
   oz.ozellikler[0].id === "cut" && oz.ozellikler[0].kalan === 2 && oz.ozellikler[0].ad === "Otomatik kesim", JSON.stringify(oz.ozellikler[0]));
 ok("harcama mesajı", D.harcamaMesaji(2) === "1 deneme hakkı kullanıldı · 2 kaldı" && /hakkın bitti/.test(D.harcamaMesaji(0)), D.harcamaMesaji(2));
 
