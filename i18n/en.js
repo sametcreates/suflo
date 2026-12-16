@@ -4666,6 +4666,74 @@
     "dalga sürükleme": "waveform drag"
   });
 
+  /* ============ Settings › AI (text model): js/ai-saglayici.js + js/app.js aiSaglayiciAyarlari ============ */
+  add({
+    "Yapay zekâ (metin modeli)": "AI (text model)",
+    "Ayarlar › Yapay zekâ": "Settings › AI",
+    "Viral anlar, çeviri, bölümler, B-roll fikirleri ve kanca başlığı bu modeli kullanır. Yalnız metin (transkript) gönderilir; ses ve video asla gönderilmez.":
+      "Viral moments, translation, chapters, B-roll ideas and Hook title use this model. Only text (the transcript) is sent; audio and video never are.",
+    "Sağlayıcı": "Provider",
+    "Otomatik: mevcut ayar": "Auto: current setting",
+    "Groq (ücretsiz)": "Groq (free)",
+    "Google Gemini (ücretsiz katman)": "Google Gemini (free tier)",
+    "OpenRouter (ücretsiz modeller)": "OpenRouter (free models)",
+    "Ollama (bilgisayarında, internetsiz)": "Ollama (on your computer, offline)",
+    "sağlayıcının API anahtarı": "the provider's API key",
+    "Otomatik: sağlayıcı modeli kaldırırsa Suflo listeden yenisini seçer": "Auto: if the provider retires the model, Suflo picks a new one from its list",
+    "Otomatik (önerilen)": "Auto (recommended)",
+    "Sağlayıcının model listesini getir": "Fetch the provider's model list",
+    "Modelleri getir": "Fetch models",
+    "Küçük bir deneme isteği gönderir": "Sends one small test request",
+    "Bağlantıyı sına": "Test connection",
+    "Otomatik: Motor › Bulut yedeği'ndeki bağlantı ve anahtar kullanılır (anahtar varsa Groq, OpenAI seçiliyse OpenAI).":
+      "Auto: uses the connection and key from Engine › Cloud fallback (Groq when a key is set, OpenAI when OpenAI is selected).",
+    "Ücretsiz anahtar: console.groq.com/keys. Boş bırakırsan Bulut yedeği'nin anahtarı kullanılır.":
+      "Free key: console.groq.com/keys. Leave it empty to use the Cloud fallback key.",
+    "Ücretsiz anahtar: aistudio.google.com. Ücretsiz katmanda Google, istemleri ürünlerini geliştirmek için kullanabilir.":
+      "Free key: aistudio.google.com. On the free tier Google may use your prompts to improve its products.",
+    "Anahtar: openrouter.ai/keys. Otomatik seçim yalnız ücretsiz (:free) modelleri kullanır.":
+      "Key: openrouter.ai/keys. Automatic selection only uses free (:free) models.",
+    "Hiçbir şey bilgisayarından çıkmaz. Önce ollama.com'dan Ollama'yı kur ve bir model indir (ör. ollama pull llama3.2); anahtar gerekmez.":
+      "Nothing leaves your computer. First install Ollama from ollama.com and download a model (e.g. ollama pull llama3.2); no key needed.",
+    "Ücretli: kullanım OpenAI hesabına yansır. Boş bırakırsan Bulut yedeği'nin anahtarı kullanılır.":
+      "Paid: usage is billed to your OpenAI account. Leave it empty to use the Cloud fallback key.",
+    "OpenAI uyumlu herhangi bir sunucu (LM Studio, vLLM…): taban adresi yaz, ör. http://localhost:1234/v1. Anahtar gerekmiyorsa boş bırak.":
+      "Any OpenAI-compatible server (LM Studio, vLLM…): enter its base URL, e.g. http://localhost:1234/v1. Leave the key empty if none is needed.",
+    "Sağlayıcı bir modeli kaldırırsa Suflo listeden yeni bir metin modeli seçip hatırlar.":
+      "If the provider retires a model, Suflo picks a new text model from its list and remembers it.",
+    // js/app.js status line
+    "Önce Motor › Bulut yedeği'nde API anahtarı gir ya da yukarıdan bir sağlayıcı seç.": "First enter an API key in Engine › Cloud fallback, or pick a provider above.",
+    "Önce endpoint adresini yaz.": "Enter the endpoint URL first.",
+    "Önce API anahtarını gir.": "Enter the API key first.",
+    "Modeller getiriliyor…": "Fetching models…",
+    "{} metin modeli bulundu ({})": "{} text models found ({})",
+    "Sağlayıcı hiç metin modeli listelemedi ({})": "The provider listed no text models ({})",
+    "Bağlantı sınanıyor…": "Testing connection…",
+    "Bağlantı tamam: {} · {}": "Connection OK: {} · {}",
+    // js/ai-saglayici.js errors (the API key is never part of a message)
+    "Yapay zekâ": "AI",
+    "{} ücretsiz kotası doldu; birkaç dakika sonra dene ya da Ayarlar › Yapay zekâ'dan başka sağlayıcı seç.":
+      "{} free quota is used up; try again in a few minutes or pick another provider in Settings › AI.",
+    "{} kotası doldu ya da istek sınırına takıldın; birkaç dakika sonra dene ya da Ayarlar › Yapay zekâ'dan başka sağlayıcı seç.":
+      "{} quota is used up or you hit its rate limit; try again in a few minutes or pick another provider in Settings › AI.",
+    "{} API anahtarını kabul etmedi; Ayarlar › Yapay zekâ'dan anahtarı kontrol et ya da yeni bir anahtar oluştur.":
+      "{} rejected the API key; check the key in Settings › AI or create a new one.",
+    "Ollama'ya bağlanılamadı: Ollama çalışmıyor. Ollama'yı başlat (kurulu değilse ollama.com'dan kur ve bir model indir, ör. ollama pull llama3.2), sonra tekrar dene.":
+      "Could not connect to Ollama: Ollama is not running. Start Ollama (if it is not installed, install it from ollama.com and download a model, e.g. ollama pull llama3.2), then try again.",
+    "{} sunucusuna bağlanılamadı ({}); internet bağlantını ya da vekil sunucu ayarını kontrol et.":
+      "Could not connect to the {} server ({}); check your internet connection or proxy setting.",
+    "Ollama'da kullanılabilir bir metin modeli yok ({}); terminalde ollama pull llama3.2 ile bir model indir, sonra tekrar dene.":
+      "Ollama has no usable text model ({}); download one in a terminal with ollama pull llama3.2, then try again.",
+    "{} bu modeli sunmuyor ({}) ve yerine geçecek bir metin modeli bulunamadı; Ayarlar › Yapay zekâ › Modelleri getir ile bir model seç.":
+      "{} does not offer this model ({}) and no replacement text model was found; pick a model with Settings › AI › Fetch models.",
+    "{} yanıtı okunamadı: {}": "Could not read the {} response: {}",
+    "{} hata verdi (HTTP {}): {}": "{} returned an error (HTTP {}): {}",
+    "yanıt yok": "no response",
+    "boş yanıt": "empty response",
+    "ayrıntı yok": "no details",
+    "yapılandırma yok": "not configured"
+  });
+
   var KEEP = ["Suflo", "Suflo Pro", "Suflo Doctor", "SUFLO PRO", "SUFLO CAPTION EDITOR", "PREMIERE CREATOR STUDIO", "PRO", "PREMIERE", "AFTER EFFECTS",
     "Suflo altyazi",   // After Effects: Suflo's layer comment marker (js/ae-plan.js ISARET; never shown in the panel)
     "PREMIERE READY", "SFX", "Emoji Assets", "PNG · WEBP · GIF", "Motion BG", "ffmpeg", "In → Out", "Creator Punch", "Clean Pill", "Bold Box",
@@ -4674,7 +4742,7 @@
     "Bangers", "Inter", "Poppins", "Nunito", "Libre Caslon Display", "Exo 2", "Chakra Petch",
     "Verdana", "Tahoma", "Georgia", "Trebuchet MS", "Courier New", "Apple", "Twemoji", "SRT", "WebVTT", "ASS · stilli", "TXT", "Enter",
     "Ctrl+Enter", "Alt+Enter", "Shift+Enter", "Instagram Reels", "TikTok", "Jump Cut", "Snap-In", "BPM", "native", "Slide", "Zoom", "Fade", "MOGRT",
-    "Neon", "✦ Smart SFX 2.0", "Smart SFX 2.0", "loop", "GPU:", "OpenAI", "Endpoint", "Premiere", "Pro Cloud", "AUTO", "Emoji CDN",
+    "Neon", "✦ Smart SFX 2.0", "Smart SFX 2.0", "loop", "GPU:", "OpenAI", "Endpoint", "Groq", "Ollama", "OpenRouter", "Google Gemini", "http://localhost:1234/v1", "Model", "Premiere", "Pro Cloud", "AUTO", "Emoji CDN",
     "SRT · VTT · TXT + caption track", "MIT · sametcreates", "Platform", "https://…/v1/audio/transcriptions", "gsk_… / sk-…",
     "suflo => Suflo sametkreyts => sametcreates rils => Reels", "https://assets.suflo.app/emoji/v1/catalog.json", "XXXX-XXXX-XXXX-XXXX",
     "Podcast (−16 LUFS)", "YouTube / Shorts (−14 LUFS)", "Normal", "Aa", "-38 dB", "6 dB", "400 ms", "2 sn", "12 sn",

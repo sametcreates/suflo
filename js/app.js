@@ -773,6 +773,108 @@ window.KApp = (function () {
   }
 
   /*
+   * Ayarlar › Yapay zekâ (metin modeli): js/ai-saglayici.js. Ayarlar değişince hemen kaydedilir:
+   *   aiProvider "auto" | groq | gemini | openrouter | ollama | openai | custom (auto = Motor › Bulut yedeği)
+   *   aiKey, aiEndpoint (yalnız custom), aiModel ("" = otomatik), aiModelOto (js/captions.js aiDeps.kaydet)
+   * Motor › Bulut yedeği (#set-provider) transkripsiyon içindir, burası ona dokunmaz.
+   */
+  function aiSaglayiciAyarlari(s) {
+    var sec = el("set-ai-provider");
+    if (!sec || !window.SufloAI) return;
+    var keyIn = el("set-ai-key"), ucIn = el("set-ai-endpoint"), modelSec = el("set-ai-model"), durum = el("set-ai-status");
+    function saglayici() { return SufloAI.SAGLAYICILAR[sec.value] ? sec.value : "auto"; }
+    function yaz(m, tur) {
+      if (!durum) return;
+      durum.hidden = !m;
+      durum.className = "inline-status ai-durum" + (tur ? " " + tur : "");
+      durum.textContent = m || "";
+    }
+    function modelSecenekleri(ids, secili) {
+      while (modelSec.options.length > 1) modelSec.remove(1);
+      var liste = (ids || []).slice();
+      if (secili && liste.indexOf(secili) === -1) liste.unshift(secili);
+      liste.forEach(function (id) {
+        var o = document.createElement("option");
+        o.value = id; o.textContent = id;
+        modelSec.appendChild(o);
+      });
+      modelSec.value = secili || "";
+    }
+    function gorunum() {
+      var p = saglayici();
+      var anahtarli = p !== "auto" && p !== "ollama";
+      el("set-ai-key-row").hidden = !anahtarli;
+      el("set-ai-endpoint-row").hidden = p !== "custom";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-ai-ipucu]"), function (x) {
+        x.hidden = x.getAttribute("data-ai-ipucu") !== p;
+      });
+    }
+    function kaydet() {
+      K.saveSettings();
+      if (window.KCaptions && KCaptions.ayarDegisti) KCaptions.ayarDegisti("ayarlar");   // AI çipleri ve rehber
+    }
+    function yapilandirma() {
+      var cfg = window.KCaptions && KCaptions.chatConfig ? KCaptions.chatConfig() : null;
+      if (!cfg) {
+        yaz(saglayici() === "auto" ? "Önce Motor › Bulut yedeği'nde API anahtarı gir ya da yukarıdan bir sağlayıcı seç." :
+          saglayici() === "custom" ? "Önce endpoint adresini yaz." : "Önce API anahtarını gir.", "warn");
+      }
+      return cfg;
+    }
+
+    sec.value = SufloAI.SAGLAYICILAR[s.aiProvider] ? s.aiProvider : "auto";
+    if (keyIn) keyIn.value = s.aiKey || "";
+    if (ucIn) ucIn.value = s.aiEndpoint || "";
+    modelSecenekleri([], String(s.aiModel || ""));
+    gorunum();
+
+    sec.addEventListener("change", function () {
+      var st = K.settings();
+      st.aiProvider = saglayici();
+      st.aiModel = "";              // model kimlikleri sağlayıcıya özgü
+      modelSecenekleri([], "");
+      yaz("");
+      gorunum();
+      kaydet();
+    });
+    if (keyIn) keyIn.addEventListener("change", function () { K.settings().aiKey = this.value.trim(); yaz(""); kaydet(); });
+    if (ucIn) ucIn.addEventListener("change", function () { K.settings().aiEndpoint = this.value.trim(); yaz(""); kaydet(); });
+    modelSec.addEventListener("change", function () { K.settings().aiModel = this.value; kaydet(); });
+    // çağrı sırasında model kalkıp yenisi seçildiyse (elle seçim Otomatik'e döndüyse) seçici de görsün
+    document.addEventListener("suflo:ai-model", function () {
+      var st = K.settings();
+      if (!st.aiModel && modelSec.value) modelSec.value = "";
+    });
+
+    el("set-ai-models").addEventListener("click", function () {
+      var cfg = yapilandirma();
+      if (!cfg) return;
+      var b = this;
+      b.disabled = true;
+      yaz("Modeller getiriliyor…");
+      SufloAI.modelleriGetir(cfg, KCaptions.aiDeps()).then(function (ids) {
+        modelSecenekleri(ids, String(K.settings().aiModel || ""));
+        if (ids.length) yaz(ids.length + " metin modeli bulundu (" + cfg.ad + ")", "good");
+        else yaz("Sağlayıcı hiç metin modeli listelemedi (" + cfg.ad + ")", "warn");
+      }, function (e) {
+        yaz("✕ " + K.hataYardimi(e), "bad");
+      }).then(function () { b.disabled = false; });
+    });
+    el("set-ai-test").addEventListener("click", function () {
+      var cfg = yapilandirma();
+      if (!cfg) return;
+      var b = this;
+      b.disabled = true;
+      yaz("Bağlantı sınanıyor…");
+      SufloAI.sina(cfg, KCaptions.aiDeps()).then(function (r) {
+        yaz("Bağlantı tamam: " + r.ad + " · " + r.model, "good");
+      }, function (e) {
+        yaz("✕ " + K.hataYardimi(e), "bad");
+      }).then(function () { b.disabled = false; });
+    });
+  }
+
+  /*
    * Ayarlar › Altyazı: satır modlarında (32 / 42 karakter, 2 satır × 42) en kısa / en uzun ekran
    * süresi ve kısa parça birleştirme (caption-text.js segmentleriKur). Geçersiz değer sınıra çekilir;
    * en uzun süre en kısa sürenin altına inemez. Yeni transkriptlerde geçerli.
@@ -1534,6 +1636,8 @@ window.KApp = (function () {
     metinTemizlikAyarlari(s);
     // Ayarlar › Altyazı › en kısa / en uzun süre ve kısa parçaları birleştir (satır modları, 3.2 adım 4)
     altyaziSureAyarlari(s);
+    // Ayarlar › Yapay zekâ (metin modeli): sağlayıcı, anahtar, model (js/ai-saglayici.js)
+    aiSaglayiciAyarlari(s);
     el("set-provider").value = s.provider || "groq";
     el("set-apikey").value = s.apiKey || "";
     el("set-endpoint").value = s.endpoint || "";

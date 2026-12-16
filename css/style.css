@@ -4813,3 +4813,10 @@ body.host-ae [data-yalniz-premiere], body.host-ae [data-ae-gizli] { display: non
   color: var(--warn); font-size: 10px; line-height: 1.5; cursor: pointer; }
 .seg-senkron-uyari:hover, .seg-senkron-uyari:focus { outline: none; border-color: var(--warn); box-shadow: 0 0 0 2px rgba(234, 200, 119, .25); }
 
+
+/* Ayarlar › Yapay zekâ (metin modeli): dar panelde (320px) uzun model adı satırı taşırmasın.
+   CEF 74: yeni kurallarda flex gap yok (.row'un kendi aralığı kullanılır) */
+.ai-saglayici select,
+.ai-saglayici input { min-width: 0; }
+.ai-saglayici .row .btn { flex: 0 0 auto; white-space: nowrap; }
+.ai-saglayici .ai-durum { margin-top: -2px; }

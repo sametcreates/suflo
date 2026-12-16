@@ -97,6 +97,22 @@ ve altyazıdan Smart SFX 2.0 önerileri bulunur.
 | **Hızlı** | `-bs 1 -bo 1` (açgözlü; sıcaklık geri dönüşü açık) | Türkçe kıyas sürüyor: stüdyo / telefon / gürültülü kayıt, CPU ve CUDA, Turbo ve Large; gerçek zaman çarpanı ve WER `tools/motor-kiyas.js` ile ölçülüp buraya yazılacak. Varsayılan ancak bu kıyastan sonra değişebilir (Raunen'in ~13× / 1,4× iddiası Türkçe için doğrulanmadı). |
 | **+ DTW** | `-dtw <ön ayar> -nfa` | Ölçülecek: Suflo'nun gerçek model dosyalarında (`ggml-large-v3-turbo-q5_0`, `ggml-large-v3-q5_0`, `ggml-small-q5_1`), CPU ve CUDA'da `tools/motor-kiyas.js --dtw` ile ek yük ve `t_dtw` desteği buraya yazılacak. Şimdiye dek yalnız rastgele ağırlıklı bir tiny test dosyasında bayrakların çalıştığı doğrulandı; o dosyanın süresi temsilî olmadığı için verilmiyor. |
 
+### Yapay zekâ (metin modeli)
+
+Viral anlar, çeviri, bölümler, B-roll fikirleri, kanca başlığı, Konuşmadan kes'in AI gruplaması ve Shorts paketi aynı metin modelini kullanır: **Ayarlar › Yapay zekâ**. Sağlayıcıya yalnız **metin** (transkript) gider; ses ve video asla gönderilmez.
+
+| Sağlayıcı | Not |
+|---|---|
+| **Otomatik** (varsayılan) | Eskisi gibi: Motor › Bulut yedeği'ndeki bağlantı ve anahtar (anahtar varsa Groq, OpenAI seçiliyse OpenAI, özel endpoint). Mevcut kullanıcının bir şey değiştirmesi gerekmez |
+| **Groq** | Ücretsiz anahtar (console.groq.com). Boş bırakılırsa Bulut yedeği'nin anahtarı |
+| **Google Gemini** | Ücretsiz katman (aistudio.google.com). Ücretsiz katmanda Google istemleri ürünlerini geliştirmek için kullanabilir |
+| **OpenRouter** | Otomatik seçim yalnız ücretsiz (`:free`) modelleri kullanır |
+| **Ollama** | Bilgisayarında, internetsiz; hiçbir şey dışarı çıkmaz. Önce Ollama'yı kur ve bir model indir (`ollama pull llama3.2`) |
+| **OpenAI** | Ücretli; boş bırakılırsa Bulut yedeği'nin anahtarı |
+| **Özel endpoint** | OpenAI uyumlu her sunucu (LM Studio, vLLM…), ör. `http://localhost:1234/v1` |
+
+**Otomatik model yedeği:** model "Otomatik" iken sağlayıcı modeli kaldırırsa (ör. "decommissioned" / "model not found") Suflo sağlayıcının `/models` listesinden genel bir sohbet modeli seçer (ses, görsel, gömme ve güvenlik modelleri atlanır), bir kez yeniden dener ve seçimi hatırlar; JSON kipini desteklemeyen modelde istek bir kez JSON kipi olmadan tekrarlanır. Kota, anahtar ve bağlantı hataları sağlayıcının adıyla ve ne yapılacağıyla yazılır; API anahtarı hiçbir iletiye ya da günlüğe yazılmaz. "Modelleri getir" listeyi çeker, "Bağlantıyı sına" tek küçük bir istekle sağlayıcıyı ve modeli doğrular (`js/ai-saglayici.js`).
+
 ### Altyazı editörü
 
 Satır bölme (Enter) · satır içinde alt satır (Shift+Enter) · birleştirme · elle zaman düzenleme (çift tık: tek zaman taşır, "başlangıç – bitiş" sınırları değiştirir) · toplu kaydırma (±0,5 sn) · satır ekleme/silme · **geri al/yinele (Ctrl+Z / Ctrl+Y)** · zamana tıklayıp playhead'e gitme. Metin düzeltmesinde ölçülmüş kelime zamanları yeni metne yeniden hizalanır.
@@ -271,7 +287,7 @@ Kararlar `js/ae-plan.js`'te (saf, Node'da test edilir), After Effects tarafı `j
 
 **Gerçekten ücretsiz mi?** Çekirdek: evet, sonsuza dek. Transkripsiyon (99 dil, çevrimdışı), altyazı editörü, düz stiller, SRT/VTT/TXT dışa aktarım ve caption izine uygulama MIT lisanslı ve ücretsiz; yerel motor bilgisayarında çalışır, kimseye ödeme yapmazsın. Animasyonlu altyazı, otomatik kesim ve ritim marker'ları gibi ileri özellikler 2.4.0'dan itibaren [Suflo Pro](https://suflo.app/pro)'da — tek seferlik 749 TL, abonelik yok. Dürüst olalım: 2.3.0'da bunlar da ücretsizdi. Güncellemek zorunda değilsin; eski sürüm çalışmaya devam eder, kod da MIT.
 
-**Verilerim nereye gidiyor?** Yerel motorda **sesin hiçbir yere gitmez** — bilgisayarından çıkmaz. Bulut motorunu seçersen ses yalnızca senin seçtiğin sağlayıcıya (Groq/OpenAI) gider. Tek istisna: **çeviri özelliği** buluttan çalışır, yani onu kullanırsan altyazı **metni** sağlayıcıya gönderilir (ses değil). Çeviri yapmazsan yerel motorda hiçbir şey dışarı çıkmaz.
+**Verilerim nereye gidiyor?** Yerel motorda **sesin hiçbir yere gitmez** — bilgisayarından çıkmaz. Bulut motorunu seçersen ses yalnızca senin seçtiğin sağlayıcıya (Groq/OpenAI) gider. Tek istisna: **çeviri özelliği** ve diğer AI özellikleri (viral anlar, bölümler, B-roll, kanca) metin modeli kullanır, yani onları kullanırsan altyazı **metni** Ayarlar › Yapay zekâ'da seçtiğin sağlayıcıya gönderilir (ses değil); **Ollama** seçersen o da bilgisayarından çıkmaz. Çeviri yapmazsan yerel motorda hiçbir şey dışarı çıkmaz.
 
 **Orijinal sequence'ım bozulur mu?** Hayır. Suflo yalnızca yeni bir caption izi ekler; mevcut kliplerine, kesimlerine ve ses katmanlarına dokunmaz.
 

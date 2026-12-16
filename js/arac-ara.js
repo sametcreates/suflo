@@ -135,6 +135,8 @@
     { id: "kanca-ekle", ad: "Kanca başlığı ekle", tab: "kanca", hedef: ["kanca-ekle"], pro: "overlay", anahtar: "kanca baslik hook title shorts" },
     { id: "youtube-indir", ad: "YouTube'dan indir", tab: "youtube", hedef: ["yt-url"], pro: "youtube", anahtar: ["youtube indir video download", "mp3", "mp4"] },
     { id: "ayar-motor", ad: "Ayarlar › Motor", tab: "settings", hedef: ["grp-motor"], anahtar: "motor model whisper gpu cozme bulut yedegi engine" },
+    { id: "ayar-ai", ad: "Ayarlar › Yapay zekâ", tab: "settings", hedef: ["grp-ai"],
+      anahtar: "yapay zeka ai llm metin modeli saglayici groq gemini openrouter ollama openai ceviri viral provider text model" },
     { id: "model-ice-aktar", ad: "Model dosyası içe aktar", tab: "settings", hedef: ["set-model-ice"], anahtar: "model bin cevrimdisi offline import" },
     { id: "ayar-dil", ad: "Ayarlar › Arayüz dili", tab: "settings", hedef: ["set-ui-lang"], anahtar: "dil ingilizce turkce language english" },
     { id: "ayar-marka", ad: "Ayarlar › Marka Kiti", tab: "settings", hedef: ["grp-marka-kiti"], anahtar: "marka kiti logo renk font brand kit" },

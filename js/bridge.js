@@ -1165,6 +1165,9 @@ window.K = (function () {
 
   function hataYardimi(e) {
     var m = String(e && e.message ? e.message : (e || ""));
+    // Metin modeli hataları (js/ai-saglayici.js) ne yapılacağını kendisi söyler: transkripsiyon
+    // motorunun "yerel motoru kur / Groq anahtarı" ipuçları yanlış yere yollardı
+    if (e && typeof e === "object" && e.aiHatasi) return m;
     // 3.4 adım 19: model indirilemediyse (ağ) çevrimdışı içe aktarma yolu da söylenir; başka
     // hatalarda (bulut API, motor arşivi) söylenmez. İleti/ipucu zaten içeriyorsa tekrarlanmaz.
     // İşaret: engine.js modelKur, hata.modelIceAktarOner
