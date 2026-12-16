@@ -5108,38 +5108,47 @@ window.KCaptions = (function () {
     es: "Spanish", fr: "French", pt: "Portuguese", it: "Italian", nl: "Dutch", ja: "Japanese"
   };
 
+  /*
+   * Metin modeli (js/ai-saglayici.js, SufloAI): Ayarlar › Yapay zekâ. aiProvider "auto" (varsayılan) eski
+   * davranışın aynısı (Motor › Bulut yedeği'nin bağlantısı ve anahtarı). Dönüş biçimi tüm çağıranlar için
+   * aynı: { url, model, key, … } ya da null; çağıranlar gövdeye model: cfg.model koyar.
+   */
   function chatConfig() {
-    var s = K.settings();
-    if (s.provider === "openai" && s.apiKey) {
-      return { url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini", key: s.apiKey };
-    }
-    if (s.provider === "custom" && s.endpoint && s.apiKey) {
-      return {
-        url: s.endpoint.replace(/\/audio\/transcriptions.*$/, "/chat/completions"),
-        model: "llama-3.3-70b-versatile", key: s.apiKey
-      };
-    }
-    // local dahil: anahtar varsa Groq'un ücretsiz LLM'i
-    if (s.apiKey) {
-      return { url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile", key: s.apiKey };
-    }
-    return null;
+    return SufloAI.yapilandir(K.settings());
   }
 
-  async function chatCall(cfg, bodyObj) {
-    if (K.nodeOK) {
-      var r = await K.httpJson(cfg.url, { "Authorization": "Bearer " + cfg.key }, bodyObj);
-      if (r.status === 0) throw new Error("Bağlantı hatası: " + String(r.body).slice(0, 140));
-      if (r.status < 200 || r.status >= 300) throw apiError(r.status, r.body);
-      return JSON.parse(r.body);
-    }
-    var res = await fetch(cfg.url, {
-      method: "POST",
-      headers: { "Authorization": "Bearer " + cfg.key, "Content-Type": "application/json" },
-      body: JSON.stringify(bodyObj)
-    });
-    if (!res.ok) throw apiError(res.status, await res.text());
-    return await res.json();
+  // Node yokken (tarayıcı önizlemesi) fetch ile; ağ hatası status 0 olur
+  function fetchIstek(url, headers, bodyObj) {
+    var h = {};
+    for (var k in headers) if (headers.hasOwnProperty(k)) h[k] = headers[k];
+    var secenek = { method: bodyObj ? "POST" : "GET", headers: h };
+    if (bodyObj) { h["Content-Type"] = "application/json"; secenek.body = JSON.stringify(bodyObj); }
+    return fetch(url, secenek).then(function (res) {
+      return res.text().then(function (t) { return { status: res.status, body: t }; });
+    }, function (e) { return { status: 0, body: String(e && e.message ? e.message : e) }; });
+  }
+
+  function aiDeps() {
+    return {
+      httpJson: K.nodeOK ? K.httpJson : fetchIstek,
+      httpGet: K.nodeOK ? function (url, headers) { return K.httpGet(url, headers, { timeout: 20000 }); }
+        : function (url, headers) { return fetchIstek(url, headers, null); },
+      // Model kalktı, /models'tan yenisi seçildi: sağlayıcı (özel uçta adres) başına hatırla. Elle seçilen
+      // model kalktıysa seçim Otomatik'e döner (her çağrıda önce ölü modeli denemesin).
+      kaydet: function (model, cfg, eski) {
+        var s = K.settings();
+        if (!s.aiModelOto || typeof s.aiModelOto !== "object" || Array.isArray(s.aiModelOto)) s.aiModelOto = {};
+        s.aiModelOto[cfg.otoAnahtar || cfg.saglayici] = model;
+        if (s.aiModel && s.aiModel === eski) s.aiModel = "";
+        K.saveSettings();
+        K.log("[ai] " + (cfg.saglayici || "?") + ": " + eski + " kullanılamıyor, " + model + " seçildi");
+        try { document.dispatchEvent(new CustomEvent("suflo:ai-model", { detail: { model: model } })); } catch (eE) {}
+      }
+    };
+  }
+
+  function chatCall(cfg, bodyObj) {
+    return SufloAI.cagir(cfg, bodyObj, aiDeps());
   }
 
   /*
@@ -8309,6 +8318,7 @@ window.KCaptions = (function () {
     // Bulut LLM (Groq/OpenAI) — ceviri ile ayni ayar ve anahtar
     chatConfig: chatConfig,
     chatCall: chatCall,
+    aiDeps: aiDeps,
     // Bolum/viral basliklari ekrandaki metnin dilinde: ceviri varsa hedef dil
     language: function () { return (ceviriDili && ceviriVar() ? ceviriDili : "") || (cevrimdisiEn() ? "en" : "") || algilananDil || (el("cap-lang") && el("cap-lang").value) || arayuzDili(); },
     refreshMogrtStyles: refreshMogrtStyles,

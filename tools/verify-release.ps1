@@ -133,6 +133,8 @@ function Test-Archive([string]$path, [string]$kind) {
             '(^|/)js/model-ice-aktar\.js$',
             # 3.4 adim 20: Arac ara (Ctrl+K) saf modulu; app.js paleti ve captions.js onizleme tus ilgisi kullanir
             '(^|/)js/arac-ara\.js$',
+            # Yapay zeka (metin modeli) saglayicisi: captions.js chatConfig/chatCall bunsuz calismaz
+            '(^|/)js/ai-saglayici\.js$',
             # 3.4 Yapay zeka koprusu (MCP, Deneysel): eylem kaydi, panel sunucusu, Ayarlar karti ve stdio shim'i
             '(^|/)js/otomasyon\.js$',
             '(^|/)js/otomasyon-sunucu\.js$',

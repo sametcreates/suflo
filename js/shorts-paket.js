@@ -270,6 +270,20 @@ window.KShortsPaket = (function () {
   async function llm(cfg, body) {
     for (var deneme = 0; ; deneme++) {
       var r;
+      // Ayarlar › Yapay zekâ (js/ai-saglayici.js): model kalktıysa yenisini seçer, JSON kipi yoksa onsuz dener;
+      // 429 / 5xx beklemesi burada kalır (hata status ve gövdeyi taşır)
+      if (window.KCaptions && KCaptions.chatCall && window.SufloAI) {
+        try {
+          var jsonA = await KCaptions.chatCall(cfg, body);
+          return jsonA.choices && jsonA.choices[0] && jsonA.choices[0].message ? jsonA.choices[0].message.content : "";
+        } catch (eA) {
+          var msA = P.retryDelay(eA && eA.status, eA && eA.govde, deneme);
+          if (msA < 0 || iptalIstendi) throw eA;
+          K.log("[shorts-paket] LLM " + eA.status + ", " + msA + " ms sonra tekrar");
+          await bekle(msA);
+          continue;
+        }
+      }
       if (K.nodeOK) {
         r = await K.httpJson(cfg.url, { "Authorization": "Bearer " + cfg.key }, body);
       } else {

@@ -2566,6 +2566,53 @@
       </details>
     </div>
 
+    <!-- Metin modeli (js/ai-saglayici.js): çeviri, viral anlar, bölümler, B-roll, kanca. Motor › Bulut yedeği
+         (#set-provider) TRANSKRİPSİYON içindir ve ondan bağımsızdır; Otomatik onun bağlantısını kullanır. -->
+    <div class="set-group ai-saglayici" id="grp-ai">
+      <div class="set-title">Yapay zekâ (metin modeli)</div>
+      <p class="hint">Viral anlar, çeviri, bölümler, B-roll fikirleri ve kanca başlığı bu modeli kullanır. Yalnız metin (transkript) gönderilir; ses ve video asla gönderilmez.</p>
+      <div class="row">
+        <label for="set-ai-provider">Sağlayıcı</label>
+        <select id="set-ai-provider" class="grow">
+          <option value="auto">Otomatik: mevcut ayar</option>
+          <option value="groq">Groq (ücretsiz)</option>
+          <option value="gemini">Google Gemini (ücretsiz katman)</option>
+          <option value="openrouter">OpenRouter (ücretsiz modeller)</option>
+          <option value="ollama">Ollama (bilgisayarında, internetsiz)</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">Özel endpoint</option>
+        </select>
+      </div>
+      <div class="row" id="set-ai-key-row" hidden>
+        <label for="set-ai-key">API anahtarı</label>
+        <input id="set-ai-key" type="password" class="grow" placeholder="sağlayıcının API anahtarı" autocomplete="off">
+      </div>
+      <div class="row" id="set-ai-endpoint-row" hidden>
+        <label for="set-ai-endpoint">Endpoint</label>
+        <input id="set-ai-endpoint" type="text" class="grow" placeholder="http://localhost:1234/v1">
+      </div>
+      <div class="row">
+        <label for="set-ai-model">Model</label>
+        <select id="set-ai-model" class="grow" title="Otomatik: sağlayıcı modeli kaldırırsa Suflo listeden yenisini seçer">
+          <option value="">Otomatik (önerilen)</option>
+        </select>
+        <button id="set-ai-models" class="btn" type="button" title="Sağlayıcının model listesini getir">Modelleri getir</button>
+      </div>
+      <div class="row">
+        <label></label>
+        <button id="set-ai-test" class="btn" type="button" title="Küçük bir deneme isteği gönderir">Bağlantıyı sına</button>
+      </div>
+      <p id="set-ai-status" class="inline-status ai-durum" hidden></p>
+      <p class="hint" data-ai-ipucu="auto">Otomatik: Motor › Bulut yedeği'ndeki bağlantı ve anahtar kullanılır (anahtar varsa Groq, OpenAI seçiliyse OpenAI).</p>
+      <p class="hint" data-ai-ipucu="groq" hidden>Ücretsiz anahtar: console.groq.com/keys. Boş bırakırsan Bulut yedeği'nin anahtarı kullanılır.</p>
+      <p class="hint" data-ai-ipucu="gemini" hidden>Ücretsiz anahtar: aistudio.google.com. Ücretsiz katmanda Google, istemleri ürünlerini geliştirmek için kullanabilir.</p>
+      <p class="hint" data-ai-ipucu="openrouter" hidden>Anahtar: openrouter.ai/keys. Otomatik seçim yalnız ücretsiz (:free) modelleri kullanır.</p>
+      <p class="hint" data-ai-ipucu="ollama" hidden>Hiçbir şey bilgisayarından çıkmaz. Önce ollama.com'dan Ollama'yı kur ve bir model indir (ör. ollama pull llama3.2); anahtar gerekmez.</p>
+      <p class="hint" data-ai-ipucu="openai" hidden>Ücretli: kullanım OpenAI hesabına yansır. Boş bırakırsan Bulut yedeği'nin anahtarı kullanılır.</p>
+      <p class="hint" data-ai-ipucu="custom" hidden>OpenAI uyumlu herhangi bir sunucu (LM Studio, vLLM…): taban adresi yaz, ör. http://localhost:1234/v1. Anahtar gerekmiyorsa boş bırak.</p>
+      <p class="hint">Sağlayıcı bir modeli kaldırırsa Suflo listeden yeni bir metin modeli seçip hatırlar.</p>
+    </div>
+
     <div class="set-group" id="grp-altyazi">
       <div class="set-title">Altyazı</div>
       <label class="switch" title="Erişilebilirlik: işitme engelli izleyiciler müziği ve alkışı altyazıdan okur">
@@ -3098,6 +3145,7 @@
   <script src="js/filigran.js"></script>
   <script src="js/overlay-render.js"></script>
   <script src="js/kesim-esle.js"></script>
+  <script src="js/ai-saglayici.js"></script>
   <script src="js/captions.js"></script>
   <script src="js/emoji-picker.js"></script>
   <script src="js/textcut.js"></script>
