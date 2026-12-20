@@ -706,6 +706,7 @@
         visual +
         proof + benefits +
         fiyatKutusu() +
+        '<label class="hint" style="display:block;margin:8px 0;line-height:1.4"><input type="checkbox" autocomplete="off" id="pro-measure-offer"> <span>İsteğe bağlı · Bu satın alımın reklam ölçümü için ürün, adet, tutar, para birimi, işlem zamanı, sipariş ve olay kimlikleri ve e-posta adresimin SHA-256 özetinin Meta ile paylaşılmasına izin veriyorum.</span></label>' +
         '<div class="pro-upsell-actions">' +
           (denemeHakki > 0
             ? '<button id="pro-upsell-deneme" class="pro-btn-primary pro-upsell-trial">' + esc('Ücretsiz dene · ' + denemeHakki + ' hakkın var') + '</button>' +
@@ -728,7 +729,7 @@
     function escKapat(e) {
       if (e.key === 'Escape') { close(); return; }
       if (e.key !== 'Tab') return;
-      var ids = ['pro-upsell-x', 'pro-upsell-deneme', 'pro-upsell-go', 'pro-upsell-demo', 'pro-upsell-key'];
+      var ids = ['pro-upsell-x', 'pro-measure-offer', 'pro-upsell-deneme', 'pro-upsell-go', 'pro-upsell-demo', 'pro-upsell-key'];
       var focusables = ids.map(function (id) { return document.getElementById(id); }).filter(function (n) { return n && !n.disabled; });
       if (!focusables.length) return;
       var at = focusables.indexOf(document.activeElement);
@@ -739,8 +740,9 @@
     document.addEventListener('keydown', escKapat);
     document.getElementById('pro-upsell-x').onclick = close;
     document.getElementById('pro-upsell-go').onclick = function () {
+      var opt = document.getElementById('pro-measure-offer');
       close();
-      if (typeof _onUpgrade === 'function') _onUpgrade(feature, 'buy');
+      if (typeof _onUpgrade === 'function') _onUpgrade(feature, 'buy', !!opt && opt.checked === true);
     };
     document.getElementById('pro-upsell-demo').onclick = function () {
       close();

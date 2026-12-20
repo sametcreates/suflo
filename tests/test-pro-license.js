@@ -212,7 +212,7 @@ function validate() { return new Promise(function (resolve) { ctx.Pro.validate(r
   d5._dom.els["pro-upsell-x"].onclick && d5._dom.els["pro-upsell-x"].onclick();
   d5.Pro.gate("cut");
   ok("upsell: deneme:true vermeyen cagri (sahne algilama gibi) deneme sunmaz", !d5._dom.els["pro-upsell-deneme"]);
-  ok("odak tuzagi listesinde #pro-upsell-deneme", /ids = \['pro-upsell-x', 'pro-upsell-deneme', 'pro-upsell-go'/.test(PRO_SRC));
+  ok("odak tuzagi listesinde #pro-upsell-deneme", /ids = \['pro-upsell-x', 'pro-measure-offer', 'pro-upsell-deneme', 'pro-upsell-go'/.test(PRO_SRC));
 
   // Deneme ciktilari (temiz yeniden olusturma kaydi)
   var kayit = { tur: "kanca", sequenceId: "s1", sekans: "Sekans", start: 4, path: "/x/suflo-kanca-1.mov", ad: "Suflo Kanca · x",

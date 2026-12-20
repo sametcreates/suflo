@@ -635,6 +635,7 @@
     "Tek seferlik lisans, abonelik yok, ömür boyu.": "One-time license, no subscription, lifetime.",
     "Anahtar": "Key",
     "Etkinleştir": "Activate",
+    "İsteğe bağlı · Bu satın alımın reklam ölçümü için ürün, adet, tutar, para birimi, işlem zamanı, sipariş ve olay kimlikleri ve e-posta adresimin SHA-256 özetinin Meta ile paylaşılmasına izin veriyorum.": "Optional · I agree to share the product, quantity, amount, currency, transaction time, order and event IDs and SHA-256 hash of my email with Meta to measure ad performance for this purchase.",
     "Anahtarın yok mu? Satın al →": "No key yet? Buy now →",
     "Çevrimdışı doğrulama süresi doldu — internete bağlanınca kendiliğinden yenilenir.": "Offline validation expired — it renews automatically once you're online.",
     "Bu makinede devre dışı bırak": "Deactivate on this machine",

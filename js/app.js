@@ -18,11 +18,19 @@ window.KApp = (function () {
   function arayuzDili() {
     try { return window.SufloI18n ? SufloI18n.getLang() : "tr"; } catch (e) { return "tr"; }
   }
-  function proCheckoutUrl(feature) {
+  function proCheckoutUrl(feature, consent) {
     var surum = window.K && K.VERSION ? K.VERSION : "unknown";
     // Arkadaşından aldığı davet kodunu kaydettiyse indirim ödeme sayfasına kendiliğinden gelir
     var kod = window.KDavet && KDavet.odemeKodu ? KDavet.odemeKodu() : "";
-    return SufloPricing.checkoutUrl(arayuzDili(), feature, surum, kod);
+    var url = SufloPricing.checkoutUrl(arayuzDili(), feature, surum, kod);
+    if (consent !== true) return url;
+    // İzin tek sipariş içindir. Rastgele kimlik üretilemezse ölçümsüz ödeme devam eder.
+    try {
+      var bytes = new Uint8Array(16), id = "panel_";
+      window.crypto.getRandomValues(bytes);
+      for (var i = 0; i < bytes.length; i++) id += ("0" + bytes[i].toString(16)).slice(-2);
+      return url + "&checkout%5Bcustom%5D%5Bevent_id%5D=" + id;
+    } catch (err) { return url; }
   }
 
   /*
@@ -38,6 +46,7 @@ window.KApp = (function () {
       toast("Ödeme sayfası tarayıcında açılıyor. Açılmazsa: suflo.app/pro", "good", 7000);
       return true;
     }
+    url = url.replace(/&checkout%5Bcustom%5D%5Bevent_id%5D=panel_[0-9a-f]{32}$/, "");
     var kopya = false;
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url); kopya = true; } } catch (e2) {}
     toast(kopya ? "Tarayıcı açılamadı; ödeme adresi panoya kopyalandı, tarayıcına yapıştır." : "Tarayıcı açılamadı; suflo.app/pro adresinden devam et.", "warn", 10000);
@@ -1361,7 +1370,10 @@ window.KApp = (function () {
     el("pro-buy").addEventListener("click", function (e) {
       e.preventDefault();
       // Lemon Squeezy checkout (fiyat ve para birimi: js/pricing.js)
-      odemeSayfasiniAc(proCheckoutUrl("settings"));
+      var opt = el("pro-measure-settings");
+      var consent = !!opt && opt.checked === true;
+      if (opt) opt.checked = false;
+      odemeSayfasiniAc(proCheckoutUrl("settings", consent));
     });
   }
 
@@ -2265,9 +2277,9 @@ window.KApp = (function () {
     // Pro lisans durumu EN ÖNCE: modüller isPro()'yu init sırasında okuyabilsin
     guvenli("Pro", function () {
       Pro.init();
-      Pro.onUpgrade(function (feature, intent) {
+      Pro.onUpgrade(function (feature, intent, consent) {
         if (intent === "buy") {
-          odemeSayfasiniAc(proCheckoutUrl(feature));
+          odemeSayfasiniAc(proCheckoutUrl(feature, consent));
           return;
         }
         if (intent === "demo") {
