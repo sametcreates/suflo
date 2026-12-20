@@ -20,7 +20,7 @@ var pro = oku("js/pro.js"), app = oku("js/app.js");
 ok("yeniEfekt deneme listesinde değil, overlay hâlâ listede (sınır değişmedi)", D.listede("yeniEfekt") === false && D.listede("overlay") === true);
 ok("FEATURE_LABELS.yeniEfekt tanımlı", /yeniEfekt: '19 yeni altyazı efekti/.test(pro));
 ok("satın al düğmeleri odemeSayfasiniAc'tan geçer; doğrudan openURL(proCheckoutUrl) kalmadı",
-  /odemeSayfasiniAc\(proCheckoutUrl\("settings"\)\)/.test(app) && /odemeSayfasiniAc\(proCheckoutUrl\(feature\)\)/.test(app) &&
+  /odemeSayfasiniAc\(proCheckoutUrl\("settings", consent\)\)/.test(app) && /odemeSayfasiniAc\(proCheckoutUrl\(feature, consent\)\)/.test(app) &&
   !/openURLInDefaultBrowser\(proCheckoutUrl/.test(app));
 
 function govde(kaynak, imza) { var i = kaynak.indexOf(imza); if (i < 0) throw new Error("yok: " + imza); return kaynak.slice(i, kaynak.indexOf("\n  }\n", i) + 4); }

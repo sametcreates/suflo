@@ -1,3 +1,8 @@
+## Suflo 3.7.1 — Panelden alışverişte ölçüm tercihi
+
+- Pro satın alma ekranına ve lisans ayarlarına isteğe bağlı reklam ölçümü seçeneği eklendi. Varsayılan olarak kapalıdır. İzin vermeden de aynı fiyatla ödeme yapabilirsiniz.
+- İzin yalnızca o ödeme bağlantısı için geçerlidir. Ödeme tamamlandığında Meta ile paylaşılacak bilgiler kutunun yanında açıklanır.
+
 ## Suflo 3.7.0 — Yazarak kurgu, yeni yapay zekâ modelleri ve ücretsiz VFX
 
 ### Yeni
